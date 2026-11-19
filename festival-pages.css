@@ -210,3 +210,16 @@
 .mars-level-note { margin-top: 24px; padding-left: 18px; border-left: 3px solid #b57438; }
 @media (max-width: 900px) { .mars-mission-steps { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 700px) { .mars-mission-steps { grid-template-columns: 1fr; gap: 14px; } .mars-mission-steps li { padding: 18px 16px; } .mars-mission-lead { font-size: 1rem; } }
+
+/* Realtime Drone Show GCS viewer highlight card. */
+.gcs-viewer-card { margin-top: 22px; padding: 28px; border: 1px solid #c5d8e8; border-radius: 14px; background: #f5faff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.gcs-viewer-info { flex: 1 1 340px; }
+.gcs-viewer-info .route-kicker { margin-bottom: 6px; }
+.festival .gcs-viewer-info h3 { font-size: 1.35rem; color: #102c49; margin-bottom: 12px; line-height: 1.5; }
+.gcs-viewer-features { list-style: disc; padding-left: 1.25rem; color: #496176; font-size: 1rem; line-height: 1.85; margin: 0; }
+.gcs-viewer-action { flex: 0 0 auto; }
+@media (max-width: 700px) {
+    .gcs-viewer-card { padding: 22px 18px; gap: 18px; }
+    .gcs-viewer-action { width: 100%; }
+    .gcs-viewer-action .btn-primary { display: inline-block; width: 100%; text-align: center; }
+}

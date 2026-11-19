@@ -14,7 +14,27 @@
 <div id="navbar-placeholder" data-scrolled="true"></div>
 <main id="main"><header class="route-header route-container"><a class="route-back" href="ridaisai.html#programs">← 理大祭の企画一覧へ</a><p class="route-kicker">理大祭2026 / 企画の詳細</p><h1>学生自作ドローンショー</h1><p class="route-lead">機体も、制御プログラムも。学生がつくる2機の自動操縦。</p></header><dl class="route-facts route-container"><div><dt>開催日</dt><dd><time datetime="2026-11-20">11月20日（金）</time><time datetime="2026-11-21">・21日（土）</time></dd></div><div><dt>時間</dt><dd>11:00 / 13:00 / 15:00 / 17:00</dd></div><div><dt>会場</dt><dd>講義棟5階 K503</dd></div><div><dt>料金</dt><dd>観覧無料</dd></div></dl><section class="route-container route-feature"><figure class="route-photo"><img src="images/ridaisai-drone-flight.webp" alt="屋内飛行試験中の自作ドローン" loading="lazy"><figcaption>屋内飛行試験の実機。</figcaption></figure><div class="route-copy"><h2>何を自作しているの？</h2><p>機体の設計・製作と、自律飛行の制御プログラムを学生が開発しています。組み立てて終わりではなく、屋内で飛ばすための制御や演出まで取り組んでいます。</p><h2>操縦体験との違いは？</h2><p>ショーでは、プログラムがドローンの飛行を制御します。来場者ご自身がコントローラーを操作する「ドローン操縦体験」とは、別の企画です。</p></div></section>
 <section class="route-container route-section"><h2>ここに注目</h2><div class="route-points"><div><h3>機体からつくる</h3><p>フレームや機器の配置に加え、プロペラガードにもこだわっています。剛性を重視し、しっかりとした構造になるように設計・製作しています。</p></div><div><h3>GPSに頼らない屋内飛行</h3><p>屋内で自律飛行させるための制御プログラムに取り組んでいます。</p></div><div><h3>2機の同時飛行</h3><p>2機の自作ドローンによる同時飛行を実現しました。機体と制御の連携をご覧ください。</p></div></div></section>
-<section class="route-container route-section" id="schedule"><h2>ショーの開始時刻</h2><p>11月20日（金）・21日（土）共通。会場は講義棟K503です。</p><ol class="festival-show-times" aria-label="両日のショー開始時刻"><li><span>第1回</span><time datetime="11:00">11:00</time></li><li><span>第2回</span><time datetime="13:00">13:00</time></li><li><span>第3回</span><time datetime="15:00">15:00</time></li><li><span>第4回</span><time datetime="17:00">17:00</time></li></ol><p class="route-note">当日の安全確認により、実施内容や時間を変更する場合があります。</p></section><section class="route-container route-section"><h2>開発・飛行試験の映像</h2><details class="festival-video-demo"><summary>実機の円旋回試験を見る</summary><div class="festival-video-content"><video controls playsinline preload="none" data-src="videos/ridaisai-drone-circle.mp4" poster="images/ridaisai-drone-circle-poster.webp" aria-label="実機の円旋回試験を見る"></video><p>開発時の円旋回試験の映像です。</p><p class="festival-media-error" hidden>動画を読み込めませんでした。時間をおいてもう一度お試しください。</p></div></details><details class="festival-video-demo"><summary>飛行制御のシミュレーションを見る</summary><div class="festival-video-content"><video controls playsinline preload="none" data-src="videos/ridaisai-development-simulation.mp4" poster="images/ridaisai-simulation-poster.webp" aria-label="飛行制御のシミュレーションを見る"></video><p>飛行制御の検証に使用したシミュレーションです。</p><p class="festival-media-error" hidden>動画を読み込めませんでした。時間をおいてもう一度お試しください。</p></div></details></section><div class="route-container route-end-links"><a class="btn-primary" href="ridaisai.html#programs">ほかの企画を見る</a><a class="festival-text-link" href="ridaisai-access.html">K503への行き方 ↗</a><a class="festival-text-link" href="drone-experience.html">自分で操縦する体験も見る ↗</a></div></main>
+<section class="route-container route-section" id="schedule"><h2>ショーの開始時刻</h2><p>11月20日（金）・21日（土）共通。会場は講義棟K503です。</p><ol class="festival-show-times" aria-label="両日のショー開始時刻"><li><span>第1回</span><time datetime="11:00">11:00</time></li><li><span>第2回</span><time datetime="13:00">13:00</time></li><li><span>第3回</span><time datetime="15:00">15:00</time></li><li><span>第4回</span><time datetime="17:00">17:00</time></li></ol><p class="route-note">当日の安全確認により、実施内容や時間を変更する場合があります。</p></section>
+<section class="route-container route-section" id="realtime-viewer">
+    <h2>リアルタイム3D位置ビューアー</h2>
+    <p>ドローンショーの飛行位置や機体の状態を、お手元のスマートフォン・PCからリアルタイムに確認できる観覧者向けサイトを公開しています。</p>
+    <div class="gcs-viewer-card">
+        <div class="gcs-viewer-info">
+            <p class="route-kicker">LIVE 3D ARENA VIEWER</p>
+            <h3>Drone Show GCS（リアルタイム位置確認サイト）</h3>
+            <ul class="gcs-viewer-features">
+                <li>3Dアリーナ表示（真上・俯瞰・側面の視点切替に対応）</li>
+                <li>予定経路（ON/OFF）と直近5秒の飛行軌跡を可視化</li>
+                <li>対地高度（Z）・前後左右座標（X/Y）・方位（Yaw）をリアルタイム表示</li>
+            </ul>
+        </div>
+        <div class="gcs-viewer-action">
+            <a class="btn-primary" href="https://droneshow.ymori8143.workers.dev/" target="_blank" rel="noopener noreferrer">リアルタイム位置を確認する ↗</a>
+        </div>
+    </div>
+    <p class="route-note">※ショー開催中など、配信が行われている時間帯のみリアルタイムの位置情報が表示されます。</p>
+</section>
+<section class="route-container route-section"><h2>開発・飛行試験の映像</h2><details class="festival-video-demo"><summary>実機の円旋回試験を見る</summary><div class="festival-video-content"><video controls playsinline preload="none" data-src="videos/ridaisai-drone-circle.mp4" poster="images/ridaisai-drone-circle-poster.webp" aria-label="実機の円旋回試験を見る"></video><p>開発時の円旋回試験の映像です。</p><p class="festival-media-error" hidden>動画を読み込めませんでした。時間をおいてもう一度お試しください。</p></div></details><details class="festival-video-demo"><summary>飛行制御のシミュレーションを見る</summary><div class="festival-video-content"><video controls playsinline preload="none" data-src="videos/ridaisai-development-simulation.mp4" poster="images/ridaisai-simulation-poster.webp" aria-label="飛行制御のシミュレーションを見る"></video><p>飛行制御の検証に使用したシミュレーションです。</p><p class="festival-media-error" hidden>動画を読み込めませんでした。時間をおいてもう一度お試しください。</p></div></details></section><div class="route-container route-end-links"><a class="btn-primary" href="ridaisai.html#programs">ほかの企画を見る</a><a class="festival-text-link" href="ridaisai-access.html">K503への行き方 ↗</a><a class="festival-text-link" href="drone-experience.html">自分で操縦する体験も見る ↗</a></div></main>
 <div id="footer-placeholder"></div>
 <script src="components.js"></script><script src="script.js"></script><script src="ridaisai.js"></script>
 </body></html>
