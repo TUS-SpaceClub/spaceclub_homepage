@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tus-spaceclub.github.io/spaceclub_homepage/sitemap.xml
