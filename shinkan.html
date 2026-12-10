@@ -5,12 +5,294 @@
     <link rel="icon" type="image/png" sizes="400x400" href="favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>新歓2027（近日公開） | TUS Space Club</title>
-    <meta name="description" content="東京理科大学 創域理工学部 宇宙クラブの2027年度 新入生歓迎特設ページです。説明会・体験会などの最新情報は近日公開予定です。">
+    <title>新歓2027（近日公開）｜太陽系ドローンショー | TUS Space Club</title>
+    <meta name="description" content="東京理科大学 創域理工学部 宇宙クラブの2027年度 新入生歓迎特設ページです。太陽系をコンセプトにした屋内ドローンショーや新歓イベントの詳細を近日公開予定です。">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .shinkan-space-section {
+            position: relative;
+            width: 100%;
+            min-height: 70vh;
+            padding: 4.5rem 1.5rem 5rem;
+            background: radial-gradient(circle at 50% 18%, #102a49 0%, #070d19 55%, #04070e 100%);
+            color: #eef5ff;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        /* Subtle animated starfield */
+        .shinkan-stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(1.5px 1.5px at 12% 20%, rgba(255,255,255,0.65), transparent),
+                radial-gradient(1px 1px at 28% 72%, rgba(131,207,255,0.7), transparent),
+                radial-gradient(1.8px 1.8px at 46% 14%, rgba(255,255,255,0.5), transparent),
+                radial-gradient(1.2px 1.2px at 68% 35%, rgba(131,207,255,0.6), transparent),
+                radial-gradient(1.5px 1.5px at 84% 64%, rgba(255,255,255,0.55), transparent),
+                radial-gradient(1px 1px at 90% 18%, rgba(255,255,255,0.5), transparent),
+                radial-gradient(1.2px 1.2px at 18% 88%, rgba(131,207,255,0.45), transparent);
+            opacity: 0.85;
+        }
+        .shinkan-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1080px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .shinkan-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 1.1rem;
+            border-radius: 999px;
+            border: 1px solid rgba(131, 207, 255, 0.45);
+            background: rgba(16, 44, 73, 0.55);
+            color: #83cfff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            margin-bottom: 1.4rem;
+        }
+        .shinkan-badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #83cfff;
+            box-shadow: 0 0 10px #83cfff;
+            animation: shinkanPulse 2s ease-in-out infinite;
+        }
+        @keyframes shinkanPulse {
+            0%, 100% { opacity: 0.45; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+        .shinkan-title {
+            font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            line-height: 1.35;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+        .shinkan-title span {
+            color: #83cfff;
+        }
+        .shinkan-lead {
+            max-width: 740px;
+            margin: 0 auto;
+            color: #b7c9de;
+            font-size: 1.02rem;
+            line-height: 1.85;
+        }
+
+        /* Minimalist Dark Icon Animation Bar (inspired by micro-interaction icon showcase) */
+        .shinkan-icon-stage {
+            margin: 2.6rem auto 0;
+            max-width: 720px;
+            padding: 1.8rem 1.4rem;
+            background: rgba(10, 14, 23, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(8px);
+        }
+        .shinkan-icon-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(1.2rem, 4vw, 2.8rem);
+            flex-wrap: wrap;
+        }
+        .shinkan-anim-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            color: rgba(255, 255, 255, 0.32);
+            cursor: default;
+            transition: color 0.35s ease, transform 0.35s ease;
+        }
+        .shinkan-anim-icon svg {
+            width: 44px;
+            height: 44px;
+            overflow: visible;
+        }
+        .shinkan-anim-icon span {
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        /* Sequential highlight cycle across 4 icons (8s loop, 2s each) */
+        .shinkan-anim-icon.icon-1 { animation: iconGlow 8s ease-in-out infinite 0s; }
+        .shinkan-anim-icon.icon-2 { animation: iconGlow 8s ease-in-out infinite 2s; }
+        .shinkan-anim-icon.icon-3 { animation: iconGlow 8s ease-in-out infinite 4s; }
+        .shinkan-anim-icon.icon-4 { animation: iconGlow 8s ease-in-out infinite 6s; }
+        .shinkan-anim-icon:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        @keyframes iconGlow {
+            0%, 24%, 100% { color: rgba(255, 255, 255, 0.32); }
+            6%, 18% { color: #ffffff; filter: drop-shadow(0 0 8px rgba(131, 207, 255, 0.55)); }
+        }
+
+        /* Individual SVG micro-motions synced to the 8s cycle */
+        .orbit-planet {
+            transform-origin: 24px 24px;
+            animation: orbitSpin 8s linear infinite;
+        }
+        @keyframes orbitSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .drone-body {
+            animation: droneHover 8s ease-in-out infinite 2s;
+        }
+        @keyframes droneHover {
+            0%, 24%, 100% { transform: translateY(0); }
+            10% { transform: translateY(-3.5px); }
+            16% { transform: translateY(-1px); }
+        }
+        .rotor {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: rotorPulse 8s ease-in-out infinite 2s;
+        }
+        @keyframes rotorPulse {
+            0%, 24%, 100% { transform: scaleX(1); }
+            8%, 16% { transform: scaleX(0.35); }
+            12% { transform: scaleX(1); }
+        }
+        .star-spark {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: starTwinkle 8s ease-in-out infinite 4s;
+        }
+        @keyframes starTwinkle {
+            0%, 24%, 100% { transform: scale(1) rotate(0deg); }
+            10% { transform: scale(1.18) rotate(18deg); }
+            18% { transform: scale(0.96) rotate(0deg); }
+        }
+        .rocket-ship {
+            animation: rocketFly 8s ease-in-out infinite 6s;
+        }
+        @keyframes rocketFly {
+            0%, 24%, 100% { transform: translate(0, 0); }
+            11% { transform: translate(3px, -4px); }
+            18% { transform: translate(0, 0); }
+        }
+        .rocket-trail {
+            opacity: 0;
+            animation: trailShow 8s ease-in-out infinite 6s;
+        }
+        @keyframes trailShow {
+            0%, 22%, 100% { opacity: 0; }
+            8%, 16% { opacity: 1; }
+        }
+
+        /* Solar System Orbit Visual + Concept Grid */
+        .shinkan-concept-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 2.2rem;
+            align-items: center;
+            margin-top: 3rem;
+            padding: 2.2rem;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(131, 207, 255, 0.18);
+            text-align: left;
+        }
+        .solar-visual {
+            position: relative;
+            width: min(290px, 100%);
+            aspect-ratio: 1;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .solar-sun {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fff6c9, #ffb347 55%, #ff6b2b 100%);
+            box-shadow: 0 0 28px rgba(255, 165, 60, 0.75);
+            z-index: 2;
+        }
+        .solar-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px dashed rgba(131, 207, 255, 0.28);
+            animation: orbitSpin linear infinite;
+        }
+        .solar-ring.r1 { width: 108px; height: 108px; animation-duration: 9s; }
+        .solar-ring.r2 { width: 174px; height: 174px; animation-duration: 15s; }
+        .solar-ring.r3 { width: 244px; height: 244px; animation-duration: 24s; }
+        .solar-planet {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+        }
+        .solar-ring.r1 .solar-planet { width: 9px; height: 9px; background: #a8d8ff; box-shadow: 0 0 8px #a8d8ff; }
+        .solar-ring.r2 .solar-planet { width: 13px; height: 13px; top: -6.5px; background: #4da6ff; box-shadow: 0 0 12px #4da6ff; }
+        .solar-ring.r3 .solar-planet { width: 11px; height: 11px; top: -5.5px; background: #ffd180; box-shadow: 0 0 10px #ffd180; }
+
+        .shinkan-concept-copy h3 {
+            font-size: 1.45rem;
+            color: #ffffff;
+            margin-bottom: 0.85rem;
+        }
+        .shinkan-concept-copy p {
+            color: #c2d4e8;
+            font-size: 0.98rem;
+            line-height: 1.85;
+            margin-bottom: 0.9rem;
+        }
+        .shinkan-note {
+            font-size: 0.86rem !important;
+            color: #8ba4c0 !important;
+        }
+        .shinkan-actions {
+            margin-top: 2.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+        .shinkan-sublinks {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.4rem;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+        .shinkan-sublinks a {
+            color: #83cfff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .shinkan-sublinks a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 780px) {
+            .shinkan-concept-grid {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 <body>
     <div id="navbar-placeholder" data-scrolled="true"></div>
@@ -22,29 +304,104 @@
         </div>
     </header>
 
-    <main style="min-height: 55vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4rem 2rem; background-color: #fff; width: 100%; box-sizing: border-box;">
-        <div class="fade-in-up" style="width: 100%; max-width: 1120px; margin: 0 auto;">
-            <span style="display: inline-block; padding: 0.4rem 1rem; border-radius: 999px; background: #eaf4ff; color: var(--accent-blue); font-size: 0.9rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 1.25rem;">近日公開 / COMING SOON</span>
-            <h2 style="font-size: 2.2rem; color: #102c49; margin-bottom: 1rem;">新歓情報は現在準備中です</h2>
-            <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8; max-width: 780px; margin: 0 auto;">
+    <main class="shinkan-space-section">
+        <div class="shinkan-stars" aria-hidden="true"></div>
+        <div class="shinkan-container fade-in-up">
+            <div class="shinkan-badge">
+                <span class="shinkan-badge-dot" aria-hidden="true"></span>
+                <span>近日公開 / COMING SOON</span>
+            </div>
+
+            <h2 class="shinkan-title">太陽系を描く、<span>新歓ドローンショー</span>を計画中。</h2>
+            <p class="shinkan-lead">
                 2027年度の新入生歓迎イベント（サークル説明会・機体見学・操縦体験会など）の詳細は、現在準備を進めています。<br>
-                日程や場所が決まり次第、こちらのページおよび公式SNSにて順次お知らせいたします！
+                日程や開催場所が決まり次第、こちらのページおよび公式SNSにて順次お知らせいたします！
             </p>
-            <div style="margin: 2rem auto 0; max-width: 820px; padding: 1.4rem 1.6rem; border-radius: 12px; background: #f4f8fc; border: 1px solid #dbe4ee; text-align: left;">
-                <p style="margin: 0; color: #102c49; font-weight: 700; font-size: 1.05rem;">企画検討中：新歓ドローンショー</p>
-                <p style="margin: 0.5rem 0 0; color: #496176; font-size: 0.98rem; line-height: 1.75;">
-                    2027年度の新歓では、学生が機体から自律飛行制御・演出まで手がける<strong>「屋内ドローンショー」の実施も検討・計画中</strong>です（※実施有無や内容は変更となる場合があります）。<br>
-                    <a href="drone-show.html" style="color: var(--accent-blue); font-weight: 600; text-decoration: none; display: inline-block; margin-top: 0.4rem;">ドローンショーの取り組みを見る →</a>
-                </p>
+
+            <!-- Micro-interaction Minimalist Icon Bar -->
+            <div class="shinkan-icon-stage" aria-label="新歓ドローンショーのイメージアイコン">
+                <div class="shinkan-icon-row">
+                    <div class="shinkan-anim-icon icon-1">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="24" cy="24" r="5"></circle>
+                            <ellipse cx="24" cy="24" rx="17" ry="9" transform="rotate(-22 24 24)"></ellipse>
+                            <g class="orbit-planet">
+                                <circle cx="40" cy="24" r="2.6" fill="currentColor" stroke="none"></circle>
+                            </g>
+                        </svg>
+                        <span>Solar System</span>
+                    </div>
+
+                    <div class="shinkan-anim-icon icon-2">
+                        <svg class="drone-body" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="19" y="21" width="10" height="6" rx="2"></rect>
+                            <path d="M19 22 12 16M29 22l7-6M19 26l-7 6M29 26l7 6"></path>
+                            <line class="rotor" x1="7" y1="15" x2="17" y2="15"></line>
+                            <line class="rotor" x1="31" y1="15" x2="41" y2="15"></line>
+                            <line class="rotor" x1="7" y1="33" x2="17" y2="33"></line>
+                            <line class="rotor" x1="31" y1="33" x2="41" y2="33"></line>
+                        </svg>
+                        <span>Drone</span>
+                    </div>
+
+                    <div class="shinkan-anim-icon icon-3">
+                        <svg class="star-spark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M24 7c1.6 9.5 7.5 15.4 17 17-9.5 1.6-15.4 7.5-17 17-1.6-9.5-7.5-15.4-17-17 9.5-1.6 15.4-7.5 17-17Z"></path>
+                            <circle cx="37" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
+                        </svg>
+                        <span>Formation</span>
+                    </div>
+
+                    <div class="shinkan-anim-icon icon-4">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <g class="rocket-ship">
+                                <path d="M35 13c-7.5.5-13.5 5-17 11l6 6c6-3.5 10.5-9.5 11-17Z"></path>
+                                <path d="M18 24l-5 1 4 4M24 30l-1 5-4-4"></path>
+                                <circle cx="28" cy="20" r="2"></circle>
+                            </g>
+                            <g class="rocket-trail" fill="currentColor" stroke="none">
+                                <circle cx="11" cy="37" r="1.5"></circle>
+                                <circle cx="14.5" cy="33.5" r="1.2"></circle>
+                            </g>
+                        </svg>
+                        <span>Welcome</span>
+                    </div>
+                </div>
             </div>
-            <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
-                <a href="https://x.com/spaceclub_tus?s=11" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-block;">公式Xで最新情報を見る</a>
-                <a href="https://www.instagram.com/space_club.tus?igsh=MXgxNXUwZzljNXNwdw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn-outline" style="display: inline-block; color: var(--accent-blue); border-color: var(--accent-blue);">Instagramを見る</a>
+
+            <!-- Solar System Drone Show Concept -->
+            <div class="shinkan-concept-grid">
+                <div class="solar-visual" aria-hidden="true">
+                    <div class="solar-sun"></div>
+                    <div class="solar-ring r1"><div class="solar-planet"></div></div>
+                    <div class="solar-ring r2"><div class="solar-planet"></div></div>
+                    <div class="solar-ring r3"><div class="solar-planet"></div></div>
+                </div>
+                <div class="shinkan-concept-copy">
+                    <h3>企画検討中：太陽系コンセプト・ドローンショー</h3>
+                    <p>
+                        2027年度の新歓では、<strong>「太陽系」をコンセプトにした屋内ドローンショー</strong>の実施を検討・計画しています。
+                    </p>
+                    <p>
+                        機体の設計・製作から自律飛行制御、光と音の演出まで、すべて学生の手で創り上げる宇宙クラブならではのプロジェクトです。太陽と惑星が織りなす軌道を、自作ドローンの編隊飛行で表現することを目指しています。
+                    </p>
+                    <p class="shinkan-note">
+                        ※ 実施の有無・日時・演出内容は今後の開発状況により変更となる場合があります。詳細が決まり次第、本ページにて公開します。
+                    </p>
+                    <a href="drone-show.html" style="color: #83cfff; font-weight: 700; text-decoration: none; display: inline-block; margin-top: 0.4rem;">これまでのドローンショーの取り組みを見る →</a>
+                </div>
             </div>
-            <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #eee; display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content: center; font-size: 0.95rem;">
-                <a href="teams.html" style="color: var(--accent-blue); text-decoration: none; font-weight: 600;">各班の活動を見る →</a>
-                <a href="contest.html" style="color: var(--accent-blue); text-decoration: none; font-weight: 600;">飛行ロボコンについて →</a>
-                <a href="index.html" style="color: var(--text-secondary); text-decoration: none;">トップページに戻る</a>
+
+            <div class="shinkan-actions">
+                <a href="https://x.com/spaceclub_tus?s=11" target="_blank" rel="noopener noreferrer" class="btn-primary">公式Xで最新情報を見る</a>
+                <a href="https://www.instagram.com/space_club.tus?igsh=MXgxNXUwZzljNXNwdw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn-secondary">Instagramを見る</a>
+            </div>
+
+            <div class="shinkan-sublinks">
+                <a href="teams.html">各班の活動を見る →</a>
+                <a href="contest.html">飛行ロボコンについて →</a>
+                <a href="archive.html">開発アーカイブを見る →</a>
+                <a href="index.html">トップページに戻る</a>
             </div>
         </div>
     </main>
