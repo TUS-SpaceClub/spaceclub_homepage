@@ -10,216 +10,129 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
         .shinkan-page {
-            background-color: #07090e;
-            color: #e6edf5;
+            background-color: #0b1c36;
+            color: #f0f6ff;
         }
         .shinkan-main {
             position: relative;
             width: 100%;
             min-height: 100vh;
-            padding: 9.5rem 1.5rem 6rem;
+            padding: 9rem 1.5rem 5.5rem;
             background:
-                radial-gradient(ellipse 80% 50% at 50% 0%, rgba(24, 46, 78, 0.38) 0%, rgba(7, 9, 14, 0) 70%),
-                linear-gradient(180deg, #07090e 0%, #0a0e17 55%, #07090e 100%);
+                radial-gradient(circle at 86% 12%, rgba(255, 198, 108, 0.24) 0%, rgba(255, 168, 76, 0.08) 22%, transparent 48%),
+                radial-gradient(ellipse 90% 55% at 25% 15%, rgba(45, 136, 232, 0.34) 0%, transparent 65%),
+                linear-gradient(180deg, #0b1f3f 0%, #102d5a 48%, #0a1a35 100%);
             overflow: hidden;
             box-sizing: border-box;
         }
-        /* Subtle architectural coordinate grid */
+        /* Subtle bright-blue aerospace grid */
         .shinkan-grid-bg {
             position: absolute;
             inset: 0;
             pointer-events: none;
             background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+                linear-gradient(to right, rgba(160, 210, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(160, 210, 255, 0.05) 1px, transparent 1px);
             background-size: 64px 64px;
-            mask-image: radial-gradient(ellipse 75% 60% at 50% 28%, #000 20%, transparent 80%);
-            -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 28%, #000 20%, transparent 80%);
+            mask-image: radial-gradient(ellipse 85% 70% at 50% 30%, #000 30%, transparent 90%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 30%, #000 30%, transparent 90%);
         }
         .shinkan-wrapper {
             position: relative;
             z-index: 1;
-            max-width: 1040px;
+            max-width: 1100px;
             margin: 0 auto;
         }
 
-        /* Header block */
+        /* Header: Welcoming, vibrant blue tone */
         .shinkan-header {
             text-align: center;
-            max-width: 720px;
-            margin: 0 auto;
+            max-width: 780px;
+            margin: 0 auto 3.2rem;
         }
         .shinkan-meta-bar {
             display: inline-flex;
             align-items: center;
-            gap: 0.75rem;
-            padding: 0.38rem 0.95rem;
+            gap: 0.7rem;
+            padding: 0.45rem 1.15rem;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            background: rgba(255, 255, 255, 0.03);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 600;
+            border: 1px solid rgba(125, 206, 255, 0.45);
+            background: rgba(20, 74, 145, 0.45);
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
             letter-spacing: 0.14em;
-            color: #9fb3c8;
-            margin-bottom: 1.6rem;
+            color: #bce4ff;
+            margin-bottom: 1.4rem;
+            backdrop-filter: blur(8px);
         }
         .shinkan-status-dot {
-            width: 6px;
-            height: 6px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            background: #dce8f5;
-            opacity: 0.85;
-            animation: statusBreathe 3s ease-in-out infinite;
+            background: #5cd3ff;
+            box-shadow: 0 0 10px rgba(92, 211, 255, 0.9);
+            animation: statusBreathe 2.6s ease-in-out infinite;
         }
         @keyframes statusBreathe {
-            0%, 100% { opacity: 0.35; }
-            50% { opacity: 1; }
+            0%, 100% { opacity: 0.45; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.15); }
         }
         .shinkan-meta-divider {
-            color: rgba(255, 255, 255, 0.2);
+            color: rgba(188, 228, 255, 0.35);
         }
         .shinkan-heading-en {
             font-family: 'Inter', sans-serif;
-            font-size: 0.82rem;
-            font-weight: 600;
+            font-size: 0.85rem;
+            font-weight: 700;
             letter-spacing: 0.22em;
-            color: #7b93ad;
+            color: #7cc8ff;
             text-transform: uppercase;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.7rem;
         }
         .shinkan-title {
-            font-size: clamp(1.85rem, 3.5vw, 2.65rem);
-            font-weight: 700;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
             letter-spacing: 0.02em;
-            line-height: 1.4;
-            color: #f5f8fc;
-            margin-bottom: 1.15rem;
+            line-height: 1.35;
+            margin-bottom: 1.1rem;
+            background: linear-gradient(95deg, #ffffff 0%, #c8e9ff 52%, #74c6ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         .shinkan-lead {
-            color: #94a6bc;
-            font-size: 0.98rem;
+            color: #d2e4f7;
+            font-size: 1.02rem;
             line-height: 1.9;
             font-weight: 400;
         }
 
-        /* Minimalist Monochrome Micro-interaction Bar (Charles Postiaux style) */
-        .micro-icon-wrap {
-            display: flex;
-            justify-content: center;
-            margin: 2.4rem 0 3.2rem;
-        }
-        .micro-icon-card {
-            display: inline-flex;
-            align-items: center;
-            gap: clamp(1.35rem, 3.5vw, 2.25rem);
-            padding: 0.95rem 1.85rem;
-            background: #0c0f16;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-        }
-        .micro-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 28px;
-            height: 28px;
-            color: rgba(255, 255, 255, 0.26);
-            transition: color 0.3s ease;
-        }
-        .micro-icon svg {
-            width: 24px;
-            height: 24px;
-            overflow: visible;
-        }
-        .micro-icon:hover {
-            color: #ffffff;
-        }
-        /* 10s cycle across 5 icons (2s each), pure monochrome illumination */
-        .micro-icon.m-1 { animation: monoLight 10s ease-in-out infinite 0s; }
-        .micro-icon.m-2 { animation: monoLight 10s ease-in-out infinite 2s; }
-        .micro-icon.m-3 { animation: monoLight 10s ease-in-out infinite 4s; }
-        .micro-icon.m-4 { animation: monoLight 10s ease-in-out infinite 6s; }
-        .micro-icon.m-5 { animation: monoLight 10s ease-in-out infinite 8s; }
-
-        @keyframes monoLight {
-            0%, 20%, 100% { color: rgba(255, 255, 255, 0.26); }
-            5%, 15% { color: #ffffff; }
-        }
-        /* Subtle 1-by-1 micro-motions */
-        .m1-meridian {
-            transform-origin: 12px 12px;
-            animation: m1Spin 10s ease-in-out infinite 0s;
-        }
-        @keyframes m1Spin {
-            0%, 20%, 100% { transform: scaleX(1); }
-            7% { transform: scaleX(0.2); }
-            14% { transform: scaleX(1); }
-        }
-        .m2-node {
-            transform-origin: 12px 12px;
-            animation: m2Orbit 10s ease-in-out infinite 2s;
-        }
-        @keyframes m2Orbit {
-            0%, 20%, 100% { transform: rotate(0deg); }
-            14% { transform: rotate(360deg); }
-        }
-        .m3-frame {
-            transform-origin: 12px 12px;
-            animation: m3Tilt 10s ease-in-out infinite 4s;
-        }
-        @keyframes m3Tilt {
-            0%, 20%, 100% { transform: translateY(0) rotate(0deg); }
-            8% { transform: translateY(-1.8px) rotate(-6deg); }
-            14% { transform: translateY(-0.8px) rotate(4deg); }
-        }
-        .m4-wave1 { animation: m4Pulse 10s ease-out infinite 6s; }
-        .m4-wave2 { animation: m4Pulse 10s ease-out infinite 6.25s; }
-        @keyframes m4Pulse {
-            0%, 20%, 100% { opacity: 0.35; transform: translateY(0); }
-            8% { opacity: 1; transform: translateY(-1px); }
-            16% { opacity: 0.35; transform: translateY(0); }
-        }
-        .m5-glide {
-            animation: m5Fly 10s ease-in-out infinite 8s;
-        }
-        @keyframes m5Fly {
-            0%, 20%, 100% { transform: translate(0, 0); }
-            9% { transform: translate(2.5px, -2.5px); }
-            16% { transform: translate(0, 0); }
-        }
-        .m5-dots {
-            opacity: 0;
-            animation: m5Dots 10s ease-in-out infinite 8s;
-        }
-        @keyframes m5Dots {
-            0%, 18%, 100% { opacity: 0; }
-            6%, 13% { opacity: 0.9; }
-        }
-
-        /* Featured Concept Panel: Astrodynamics Schematic + Editorial Copy */
+        /* Featured Concept Panel: Solar System Indoor Drone Show */
         .concept-panel {
             display: grid;
-            grid-template-columns: 1fr 1.15fr;
-            gap: 2.75rem;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 2.6rem;
             align-items: center;
-            padding: 2.5rem 2.75rem;
-            background: rgba(13, 18, 28, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 16px;
-            backdrop-filter: blur(10px);
+            padding: 2.4rem 2.6rem;
+            background: linear-gradient(145deg, rgba(19, 51, 98, 0.65) 0%, rgba(10, 26, 54, 0.78) 100%);
+            border: 1px solid rgba(130, 204, 255, 0.26);
+            border-radius: 20px;
+            box-shadow: 0 24px 60px rgba(3, 12, 28, 0.45);
+            backdrop-filter: blur(12px);
         }
         .orbital-schematic {
             position: relative;
             width: 100%;
-            background: radial-gradient(circle at 50% 50%, rgba(25, 42, 68, 0.28) 0%, rgba(8, 11, 18, 0.65) 75%);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 12px;
-            padding: 0.75rem;
+            background:
+                radial-gradient(circle at 86% 16%, rgba(255, 200, 110, 0.22) 0%, rgba(255, 165, 70, 0.06) 28%, transparent 56%),
+                radial-gradient(circle at 46% 54%, rgba(36, 108, 196, 0.24) 0%, rgba(8, 20, 42, 0.85) 75%);
+            border: 1px solid rgba(135, 208, 255, 0.22);
+            border-radius: 16px;
+            padding: 0.6rem;
+            overflow: hidden;
         }
         .orbital-schematic svg {
             display: block;
@@ -228,144 +141,259 @@
         }
         .concept-copy-kicker {
             font-family: 'Inter', sans-serif;
-            font-size: 0.74rem;
-            font-weight: 600;
+            font-size: 0.76rem;
+            font-weight: 700;
             letter-spacing: 0.16em;
-            color: #88a4c4;
+            color: #7cc8ff;
             text-transform: uppercase;
-            margin-bottom: 0.65rem;
+            margin-bottom: 0.6rem;
         }
         .concept-copy h2 {
-            font-size: clamp(1.35rem, 2.2vw, 1.7rem);
-            font-weight: 700;
-            color: #f4f7fb;
-            line-height: 1.45;
+            font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.4;
             margin-bottom: 1rem;
         }
+        .concept-copy h2 span {
+            color: #88d2ff;
+        }
         .concept-copy p {
-            color: #9eb0c5;
-            font-size: 0.95rem;
+            color: #cde0f5;
+            font-size: 0.96rem;
             line-height: 1.9;
             margin-bottom: 0.95rem;
         }
         .concept-copy p strong {
-            color: #e4ecf5;
-            font-weight: 600;
+            color: #ffffff;
+            font-weight: 700;
         }
         .concept-specs {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 0.75rem;
-            margin: 1.35rem 0 1.25rem;
+            margin: 1.4rem 0 1.2rem;
             padding-block: 1rem;
-            border-block: 1px solid rgba(255, 255, 255, 0.08);
+            border-block: 1px solid rgba(135, 208, 255, 0.2);
         }
         .concept-specs div span {
             display: block;
             font-family: 'Inter', sans-serif;
             font-size: 0.68rem;
+            font-weight: 600;
             letter-spacing: 0.1em;
-            color: #6f849c;
+            color: #84bae6;
             margin-bottom: 0.25rem;
         }
         .concept-specs div strong {
-            font-size: 0.86rem;
-            font-weight: 600;
-            color: #dce6f2;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #f4f9ff;
         }
         .concept-disclaimer {
             font-size: 0.82rem !important;
-            color: #6f8299 !important;
-            margin-bottom: 1.1rem !important;
+            color: #93b3d4 !important;
+            margin-bottom: 1.2rem !important;
         }
         .concept-link {
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: #b8d4f2;
+            gap: 0.45rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: 999px;
+            background: rgba(116, 198, 255, 0.15);
+            border: 1px solid rgba(116, 198, 255, 0.4);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #d8f0ff;
             text-decoration: none;
-            transition: color 0.2s ease, gap 0.2s ease;
+            transition: all 0.25s ease;
         }
         .concept-link:hover {
+            background: rgba(116, 198, 255, 0.28);
+            border-color: #a8dcff;
             color: #ffffff;
-            gap: 0.6rem;
+            transform: translateY(-2px);
         }
 
-        /* Bottom Actions & Sub-navigation */
+        /* Floating Navigation Icons ("海に浮いてる感じ" + クリック/ホバーでゆーるゆーる揺れる) */
+        .floating-nav-section {
+            margin-top: 3.6rem;
+            text-align: center;
+        }
+        .floating-nav-label {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            color: #9bc8ef;
+            margin-bottom: 1.6rem;
+        }
+        .floating-nav-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.25rem;
+        }
+        .float-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            width: 148px;
+            padding: 1.25rem 0.9rem;
+            border-radius: 22px;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.1) 0%, rgba(116, 198, 255, 0.06) 100%);
+            border: 1px solid rgba(145, 212, 255, 0.28);
+            box-shadow: 0 12px 30px rgba(4, 15, 36, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            color: #e6f3ff;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            animation: seaFloat 5.2s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+        /* Gentle ocean-buoyancy stagger */
+        .float-nav-item:nth-child(1) { animation-delay: 0s; animation-duration: 5.0s; }
+        .float-nav-item:nth-child(2) { animation-delay: -1.1s; animation-duration: 5.6s; }
+        .float-nav-item:nth-child(3) { animation-delay: -2.2s; animation-duration: 4.8s; }
+        .float-nav-item:nth-child(4) { animation-delay: -3.3s; animation-duration: 5.4s; }
+        .float-nav-item:nth-child(5) { animation-delay: -4.1s; animation-duration: 5.1s; }
+
+        @keyframes seaFloat {
+            0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+            50% { transform: translateY(-8px) rotate(1.4deg); }
+        }
+        .float-nav-item:hover {
+            background: linear-gradient(160deg, rgba(120, 202, 255, 0.22) 0%, rgba(44, 130, 224, 0.18) 100%);
+            border-color: rgba(168, 224, 255, 0.72);
+            box-shadow: 0 16px 36px rgba(14, 72, 148, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+            color: #ffffff;
+        }
+        .float-nav-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(116, 198, 255, 0.14);
+            color: #bfe6ff;
+            transition: background 0.3s ease, color 0.3s ease;
+            transform-origin: center center;
+        }
+        .float-nav-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+        .float-nav-item:hover .float-nav-icon {
+            background: rgba(116, 198, 255, 0.28);
+            color: #ffffff;
+            animation: yuruSway 1.1s ease-in-out infinite;
+        }
+        .float-nav-item.is-swaying,
+        .float-nav-item:active {
+            animation: yuruClickCard 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .float-nav-item.is-swaying .float-nav-icon,
+        .float-nav-item:active .float-nav-icon {
+            animation: yuruClickIcon 0.65s ease-in-out forwards;
+        }
+        @keyframes yuruSway {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            25% { transform: rotate(-9deg) translateY(-2px); }
+            75% { transform: rotate(9deg) translateY(-2px); }
+        }
+        @keyframes yuruClickCard {
+            0% { transform: scale(0.95) rotate(0deg); }
+            25% { transform: scale(1.03) rotate(-6deg) translateY(-4px); }
+            55% { transform: scale(1.02) rotate(5deg) translateY(-2px); }
+            80% { transform: scale(1) rotate(-2.5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        @keyframes yuruClickIcon {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-16deg) scale(1.12); }
+            55% { transform: rotate(14deg) scale(1.08); }
+            80% { transform: rotate(-7deg) scale(1.03); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+        .float-nav-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+        .float-nav-sub {
+            font-size: 0.72rem;
+            color: #98c0e6;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.04em;
+        }
+
+        /* Bottom SNS Actions */
         .shinkan-bottom {
             margin-top: 3rem;
+            padding-top: 2.2rem;
+            border-top: 1px solid rgba(145, 212, 255, 0.16);
             text-align: center;
         }
         .shinkan-cta-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.9rem;
+            gap: 1rem;
             justify-content: center;
         }
-        .btn-sleek-primary,
-        .btn-sleek-Ghost {
+        .btn-welcome-primary,
+        .btn-welcome-secondary {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0.85rem 1.9rem;
-            font-size: 0.92rem;
-            font-weight: 600;
-            border-radius: 8px;
+            padding: 0.9rem 2rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 999px;
             text-decoration: none;
             transition: all 0.25s ease;
         }
-        .btn-sleek-primary {
-            background: #eef4fb;
-            color: #090d16;
-        }
-        .btn-sleek-primary:hover {
-            background: #ffffff;
-            transform: translateY(-1px);
-        }
-        .btn-sleek-Ghost {
-            background: rgba(255, 255, 255, 0.04);
-            color: #d8e3f0;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-        }
-        .btn-sleek-Ghost:hover {
-            background: rgba(255, 255, 255, 0.09);
-            border-color: rgba(255, 255, 255, 0.32);
+        .btn-welcome-primary {
+            background: linear-gradient(135deg, #2d8cf0 0%, #1565c0 100%);
             color: #ffffff;
-            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(21, 101, 192, 0.45);
         }
-        .shinkan-nav-links {
-            margin-top: 2.4rem;
-            padding-top: 1.6rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.6rem;
-            justify-content: center;
-            font-size: 0.88rem;
+        .btn-welcome-primary:hover {
+            background: linear-gradient(135deg, #429ef8 0%, #1c74d8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(45, 140, 240, 0.55);
         }
-        .shinkan-nav-links a {
-            color: #8ea3bc;
-            text-decoration: none;
-            transition: color 0.2s ease;
+        .btn-welcome-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #eaf5ff;
+            border: 1px solid rgba(160, 214, 255, 0.4);
         }
-        .shinkan-nav-links a:hover {
+        .btn-welcome-secondary:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: #ffffff;
             color: #ffffff;
+            transform: translateY(-2px);
         }
 
-        @media (max-width: 860px) {
+        @media (max-width: 900px) {
             .shinkan-main {
-                padding: 7.5rem 1.25rem 4.5rem;
+                padding: 7.5rem 1.2rem 4.5rem;
             }
             .concept-panel {
                 grid-template-columns: 1fr;
-                padding: 1.6rem 1.4rem;
+                padding: 1.6rem 1.35rem;
                 gap: 1.8rem;
             }
             .concept-specs {
                 grid-template-columns: 1fr;
                 gap: 0.65rem;
+            }
+            .float-nav-item {
+                width: calc(50% - 0.7rem);
+                min-width: 135px;
             }
         }
     </style>
@@ -380,188 +408,258 @@
             <header class="shinkan-header">
                 <div class="shinkan-meta-bar">
                     <span class="shinkan-status-dot" aria-hidden="true"></span>
-                    <span>COMING SOON</span>
+                    <span>WELCOME 2027</span>
                     <span class="shinkan-meta-divider" aria-hidden="true">/</span>
                     <span>近日公開</span>
                 </div>
-                <p class="shinkan-heading-en">TUS Space Club — Welcome 2027</p>
+                <p class="shinkan-heading-en">Tokyo University of Science — Space Club</p>
                 <h1 class="shinkan-title">2027年度 新入生歓迎特設ページ</h1>
                 <p class="shinkan-lead">
-                    サークル説明会・機体見学・操縦体験会などの新歓スケジュールは現在準備中です。<br>
-                    日程および開催場所が確定し次第、本ページと公式SNSにて順次公開いたします。
+                    新入生のみなさん、ご入学おめでとうございます！<br>
+                    宇宙クラブの新歓イベント（説明会・機体見学・操縦体験・ドローンショー）の詳細は現在準備中です。<br>
+                    日程や場所が決まり次第、このページと公式SNSでお知らせします。
                 </p>
             </header>
-
-            <!-- Minimalist Monochrome Micro-interactions -->
-            <div class="micro-icon-wrap" aria-hidden="true">
-                <div class="micro-icon-card">
-                    <!-- 1. Celestial Sphere -->
-                    <div class="micro-icon m-1">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="8.5"></circle>
-                            <line x1="3.6" y1="12" x2="20.4" y2="12"></line>
-                            <ellipse class="m1-meridian" cx="12" cy="12" rx="4.2" ry="8.5"></ellipse>
-                        </svg>
-                    </div>
-                    <!-- 2. Orbital Node -->
-                    <div class="micro-icon m-2">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="2.1"></circle>
-                            <g transform="translate(12 12) rotate(-24)">
-                                <ellipse cx="0" cy="0" rx="9.5" ry="4.4"></ellipse>
-                                <circle cx="0" cy="0" r="1.5" fill="currentColor" stroke="none">
-                                    <animateMotion dur="5s" repeatCount="indefinite" path="M -9.5,0 A 9.5,4.4 0 1,0 9.5,0 A 9.5,4.4 0 1,0 -9.5,0"/>
-                                </circle>
-                            </g>
-                        </svg>
-                    </div>
-                    <!-- 3. Autonomous Quadrotor -->
-                    <div class="micro-icon m-3">
-                        <svg class="m3-frame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="7.5" y1="7.5" x2="16.5" y2="16.5"></line>
-                            <line x1="16.5" y1="7.5" x2="7.5" y2="16.5"></line>
-                            <rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1" fill="#0c0f16"></rect>
-                            <circle cx="6.5" cy="6.5" r="2.5"></circle>
-                            <circle cx="17.5" cy="6.5" r="2.5"></circle>
-                            <circle cx="6.5" cy="17.5" r="2.5"></circle>
-                            <circle cx="17.5" cy="17.5" r="2.5"></circle>
-                        </svg>
-                    </div>
-                    <!-- 4. Telemetry Signal -->
-                    <div class="micro-icon m-4">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="17.5" r="1.5" fill="currentColor" stroke="none"></circle>
-                            <path class="m4-wave1" d="M8.2 13.8a5.4 5.4 0 0 1 7.6 0"></path>
-                            <path class="m4-wave2" d="M5.2 10.8a9.6 9.6 0 0 1 13.6 0"></path>
-                        </svg>
-                    </div>
-                    <!-- 5. Flight Vector -->
-                    <div class="micro-icon m-5">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <g class="m5-glide">
-                                <path d="M20 4 4.5 10.5l6.2 2.8L13.5 19.5 20 4Z"></path>
-                                <line x1="10.7" y1="13.3" x2="20" y2="4"></line>
-                            </g>
-                            <g class="m5-dots" fill="currentColor" stroke="none">
-                                <circle cx="4.5" cy="19.5" r="1"></circle>
-                                <circle cx="7.2" cy="16.8" r="0.85"></circle>
-                            </g>
-                        </svg>
-                    </div>
-                </div>
-            </div>
 
             <!-- Solar System Drone Show Concept Section -->
             <section class="concept-panel" aria-labelledby="concept-heading">
                 <div class="orbital-schematic" aria-hidden="true">
-                    <svg viewBox="0 0 380 280" fill="none">
+                    <svg viewBox="0 0 460 350" fill="none">
                         <defs>
-                            <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
-                                <stop offset="45%" stop-color="#bfd9f5" stop-opacity="0.08"/>
+                            <!-- Warm sunlight radiance from top-right -->
+                            <radialGradient id="topRightSunGlow" cx="88%" cy="14%" r="55%">
+                                <stop offset="0%" stop-color="#ffd580" stop-opacity="0.52"/>
+                                <stop offset="35%" stop-color="#ff9e44" stop-opacity="0.16"/>
+                                <stop offset="100%" stop-color="#0b1f3f" stop-opacity="0"/>
+                            </radialGradient>
+                            <!-- Central Sun core glow -->
+                            <radialGradient id="sunCoreGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fff9db" stop-opacity="0.95"/>
+                                <stop offset="35%" stop-color="#ffbe55" stop-opacity="0.45"/>
+                                <stop offset="70%" stop-color="#ff8533" stop-opacity="0.12"/>
                                 <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
                             </radialGradient>
                         </defs>
 
+                        <!-- Top-right sunlit color accent -->
+                        <rect x="0" y="0" width="460" height="350" fill="url(#topRightSunGlow)"/>
+
+                        <!-- Line-art Sun emblem in top-right corner -->
+                        <g transform="translate(402 48)" stroke="#ffd685" stroke-linecap="round">
+                            <circle cx="0" cy="0" r="10.5" fill="rgba(255, 214, 133, 0.2)" stroke-width="1.1"/>
+                            <circle cx="0" cy="0" r="16.5" stroke="rgba(255, 214, 133, 0.4)" stroke-width="0.7" stroke-dasharray="3 4"/>
+                            <!-- Sun rays drawn with crisp lines -->
+                            <g stroke-width="1" opacity="0.82">
+                                <line x1="0" y1="-22" x2="0" y2="-30"/>
+                                <line x1="0" y1="22" x2="0" y2="30"/>
+                                <line x1="-22" y1="0" x2="-30" y2="0"/>
+                                <line x1="22" y1="0" x2="30" y2="0"/>
+                                <line x1="-15.5" y1="-15.5" x2="-21.5" y2="-21.5"/>
+                                <line x1="15.5" y1="-15.5" x2="21.5" y2="-21.5"/>
+                                <line x1="-15.5" y1="15.5" x2="-21.5" y2="21.5"/>
+                                <line x1="15.5" y1="15.5" x2="21.5" y2="21.5"/>
+                            </g>
+                            <!-- Long delicate light beam toward the orbital system -->
+                            <line x1="-24" y1="18" x2="-150" y2="112" stroke="rgba(255, 220, 145, 0.25)" stroke-width="0.75" stroke-dasharray="3 5"/>
+                        </g>
+
                         <!-- Technical registration ticks & coordinate axes -->
-                        <g stroke="rgba(255,255,255,0.07)" stroke-width="0.75">
-                            <line x1="190" y1="18" x2="190" y2="262"/>
-                            <line x1="20" y1="140" x2="360" y2="140"/>
+                        <g stroke="rgba(160, 212, 255, 0.1)" stroke-width="0.75">
+                            <line x1="220" y1="18" x2="220" y2="332"/>
+                            <line x1="18" y1="180" x2="442" y2="180"/>
                         </g>
-                        <g stroke="rgba(255,255,255,0.22)" stroke-width="0.9">
-                            <path d="M16 26V16h10M354 16h10v10M16 254v10h10M354 264h10v-10"/>
+                        <g stroke="rgba(160, 212, 255, 0.35)" stroke-width="1">
+                            <path d="M16 26V16h10M16 324v10h10M434 334h10v-10"/>
                         </g>
-                        <g fill="rgba(255,255,255,0.3)" font-family="Inter, monospace" font-size="7.5" letter-spacing="1.2">
-                            <text x="24" y="29">ORBITAL TRAJECTORY // NED</text>
-                            <text x="288" y="258">INC 23.4°</text>
+                        <g fill="rgba(186, 224, 255, 0.55)" font-family="Inter, monospace" font-size="8" letter-spacing="1.2">
+                            <text x="24" y="29">SOLAR SYSTEM // 6 ORBITS + BELT</text>
+                            <text x="24" y="330">INDOOR DRONE FORMATION</text>
                         </g>
 
                         <!-- Secondary inclined reference plane -->
-                        <g transform="translate(190 140) rotate(11)">
-                            <ellipse cx="0" cy="0" rx="122" ry="38" stroke="rgba(255,255,255,0.09)" stroke-width="0.75" stroke-dasharray="2 4"/>
+                        <g transform="translate(220 180) rotate(13)">
+                            <ellipse cx="0" cy="0" rx="164" ry="48" stroke="rgba(130, 204, 255, 0.14)" stroke-width="0.75" stroke-dasharray="2 5"/>
                         </g>
 
-                        <!-- Primary inclined Solar System trajectories -->
-                        <g transform="translate(190 140) rotate(-15)">
+                        <!-- Primary inclined Solar System trajectories (6 orbits + asteroid belt) -->
+                        <g transform="translate(220 180) rotate(-14)">
                             <!-- Line of nodes -->
-                            <line x1="-162" y1="0" x2="162" y2="0" stroke="rgba(255,255,255,0.1)" stroke-width="0.6" stroke-dasharray="3 5"/>
+                            <line x1="-208" y1="0" x2="208" y2="0" stroke="rgba(145, 212, 255, 0.15)" stroke-width="0.7" stroke-dasharray="3 5"/>
 
-                            <!-- Orbits -->
-                            <ellipse cx="0" cy="0" rx="52" ry="21" stroke="rgba(255,255,255,0.18)" stroke-width="0.85"/>
-                            <ellipse cx="0" cy="0" rx="98" ry="40" stroke="rgba(255,255,255,0.15)" stroke-width="0.85"/>
-                            <ellipse cx="0" cy="0" rx="146" ry="59" stroke="rgba(255,255,255,0.12)" stroke-width="0.85"/>
+                            <!-- 6 Orbital Ellipses + Asteroid Belt ring -->
+                            <ellipse cx="0" cy="0" rx="38" ry="15" stroke="rgba(255, 214, 150, 0.32)" stroke-width="0.85"/>
+                            <ellipse cx="0" cy="0" rx="64" ry="26" stroke="rgba(255, 200, 128, 0.26)" stroke-width="0.85"/>
+                            <ellipse cx="0" cy="0" rx="94" ry="38" stroke="rgba(104, 198, 255, 0.36)" stroke-width="0.95"/>
+                            <ellipse cx="0" cy="0" rx="122" ry="49" stroke="rgba(255, 148, 130, 0.25)" stroke-width="0.85"/>
+                            <!-- Asteroid belt dotted ring -->
+                            <ellipse cx="0" cy="0" rx="142" ry="57" stroke="rgba(155, 212, 255, 0.24)" stroke-width="1.2" stroke-dasharray="1.5 7"/>
+                            <ellipse cx="0" cy="0" rx="166" ry="67" stroke="rgba(255, 194, 125, 0.24)" stroke-width="0.85"/>
+                            <ellipse cx="0" cy="0" rx="198" ry="80" stroke="rgba(165, 216, 255, 0.22)" stroke-width="0.85"/>
 
-                            <!-- Central Star (restrained astrodynamics node) -->
-                            <circle cx="0" cy="0" r="28" fill="url(#starHalo)"/>
-                            <circle cx="0" cy="0" r="8.5" stroke="rgba(255,255,255,0.28)" stroke-width="0.75"/>
-                            <circle cx="0" cy="0" r="3.2" fill="#f8fafc"/>
+                            <!-- Central Sun with line-art corona rays -->
+                            <circle cx="0" cy="0" r="32" fill="url(#sunCoreGlow)"/>
+                            <g stroke="rgba(255, 224, 150, 0.55)" stroke-width="0.75" stroke-linecap="round">
+                                <line x1="0" y1="-12" x2="0" y2="-17"/>
+                                <line x1="0" y1="12" x2="0" y2="17"/>
+                                <line x1="-12" y1="0" x2="-17" y2="0"/>
+                                <line x1="12" y1="0" x2="17" y2="0"/>
+                                <line x1="-8.5" y1="-8.5" x2="-12" y2="-12"/>
+                                <line x1="8.5" y1="-8.5" x2="12" y2="-12"/>
+                                <line x1="-8.5" y1="8.5" x2="-12" y2="12"/>
+                                <line x1="8.5" y1="8.5" x2="12" y2="12"/>
+                            </g>
+                            <circle cx="0" cy="0" r="9.5" stroke="rgba(255, 218, 138, 0.5)" stroke-width="0.8"/>
+                            <circle cx="0" cy="0" r="5" fill="#fff4cc"/>
 
-                            <!-- Orbiting Formation Node 1 (Inner) -->
+                            <!-- 1. Mercury -->
                             <g>
-                                <animateMotion dur="11s" repeatCount="indefinite" path="M -52,0 A 52,21 0 1,0 52,0 A 52,21 0 1,0 -52,0"/>
-                                <circle cx="0" cy="0" r="4.5" stroke="rgba(255,255,255,0.28)" stroke-width="0.7"/>
-                                <circle cx="0" cy="0" r="1.9" fill="#e2ecf7"/>
+                                <animateMotion dur="8s" repeatCount="indefinite" path="M -38,0 A 38,15 0 1,0 38,0 A 38,15 0 1,0 -38,0"/>
+                                <circle cx="0" cy="0" r="2.1" fill="#e2e8f0"/>
                             </g>
 
-                            <!-- Orbiting Formation Node 2 (Middle) -->
+                            <!-- 2. Venus -->
                             <g>
-                                <animateMotion dur="19s" begin="-6s" repeatCount="indefinite" path="M -98,0 A 98,40 0 1,0 98,0 A 98,40 0 1,0 -98,0"/>
-                                <circle cx="0" cy="0" r="6" stroke="rgba(184,212,242,0.38)" stroke-width="0.75"/>
-                                <circle cx="0" cy="0" r="2.4" fill="#ffffff"/>
+                                <animateMotion dur="13s" begin="-3s" repeatCount="indefinite" path="M -64,0 A 64,26 0 1,0 64,0 A 64,26 0 1,0 -64,0"/>
+                                <circle cx="0" cy="0" r="5.5" stroke="rgba(253, 224, 140, 0.45)" stroke-width="0.75"/>
+                                <circle cx="0" cy="0" r="2.7" fill="#fde08c"/>
                             </g>
 
-                            <!-- Orbiting Formation Node 3 (Outer) -->
+                            <!-- 3. Earth (Vibrant Blue + Moon) -->
                             <g>
-                                <animateMotion dur="29s" begin="-14s" repeatCount="indefinite" path="M -146,0 A 146,59 0 1,0 146,0 A 146,59 0 1,0 -146,0"/>
-                                <ellipse cx="0" cy="0" rx="7.5" ry="2.8" stroke="rgba(255,255,255,0.32)" stroke-width="0.7"/>
-                                <circle cx="0" cy="0" r="2.1" fill="#dbe7f5"/>
+                                <animateMotion dur="19s" begin="-7s" repeatCount="indefinite" path="M -94,0 A 94,38 0 1,0 94,0 A 94,38 0 1,0 -94,0"/>
+                                <circle cx="0" cy="0" r="7.5" stroke="rgba(96, 200, 255, 0.55)" stroke-width="0.85"/>
+                                <circle cx="0" cy="0" r="3.4" fill="#4cc3ff"/>
+                                <circle cx="8" cy="-3" r="1.2" fill="#e6f2ff"/>
+                            </g>
+
+                            <!-- 4. Mars -->
+                            <g>
+                                <animateMotion dur="25s" begin="-14s" repeatCount="indefinite" path="M -122,0 A 122,49 0 1,0 122,0 A 122,49 0 1,0 -122,0"/>
+                                <circle cx="0" cy="0" r="5.8" stroke="rgba(255, 138, 122, 0.45)" stroke-width="0.75"/>
+                                <circle cx="0" cy="0" r="2.8" fill="#ff8a7a"/>
+                            </g>
+
+                            <!-- 5. Jupiter -->
+                            <g>
+                                <animateMotion dur="34s" begin="-10s" repeatCount="indefinite" path="M -166,0 A 166,67 0 1,0 166,0 A 166,67 0 1,0 -166,0"/>
+                                <circle cx="0" cy="0" r="8.5" stroke="rgba(255, 189, 118, 0.42)" stroke-width="0.8"/>
+                                <circle cx="0" cy="0" r="4.6" fill="#ffbd76"/>
+                            </g>
+
+                            <!-- 6. Saturn (with tilted ring) -->
+                            <g>
+                                <animateMotion dur="44s" begin="-24s" repeatCount="indefinite" path="M -198,0 A 198,80 0 1,0 198,0 A 198,80 0 1,0 -198,0"/>
+                                <ellipse cx="0" cy="0" rx="10" ry="3.4" transform="rotate(-10)" stroke="rgba(255, 228, 156, 0.72)" stroke-width="1"/>
+                                <circle cx="0" cy="0" r="3.8" fill="#ffe49c"/>
                             </g>
                         </g>
                     </svg>
                 </div>
 
                 <div class="concept-copy">
-                    <p class="concept-copy-kicker">Concept Preview // Indoor Drone Show</p>
-                    <h2 id="concept-heading">太陽系をコンセプトにした<br>屋内ドローンショーを計画中</h2>
+                    <p class="concept-copy-kicker">Special Project // Indoor Drone Show</p>
+                    <h2 id="concept-heading">教室が、<span>小さな宇宙</span>に変わる。<br>太陽系コンセプト・屋内ドローンショー</h2>
                     <p>
-                        2027年度の新歓企画として、<strong>「太陽系」をテーマにした屋内ドローンショー</strong>の実施を検討・準備しています。
+                        2027年度の新歓では、<strong>「太陽系」をテーマにした屋内ドローンショー</strong>の実施を計画しています。
                     </p>
                     <p>
-                        機体の設計・製作から、非GPS環境での屋内自律飛行制御、LEDによる軌道演出までを学生主体で開発し、太陽と惑星が描く軌跡を複数機のフォーメーションで表現することを目指しています。
+                        GPSの届かない屋内で、学生がゼロから設計・製作した自作ドローンが自らの位置を捉え、太陽から惑星へと広がる光の軌跡を目の前で描き出します。機体づくりから制御プログラム、空間演出まで、宇宙クラブのものづくりの醍醐味を体感してください！
                     </p>
                     <div class="concept-specs">
                         <div>
-                            <span>THEME</span>
-                            <strong>Solar System</strong>
+                            <span>CONCEPT</span>
+                            <strong>太陽系の光の軌跡</strong>
                         </div>
                         <div>
-                            <span>CONTROL</span>
+                            <span>TECHNOLOGY</span>
                             <strong>非GPS 屋内自律飛行</strong>
                         </div>
                         <div>
-                            <span>STATUS</span>
-                            <strong>開発・企画検討中</strong>
+                            <span>CREATION</span>
+                            <strong>機体〜演出まで学生自作</strong>
                         </div>
                     </div>
                     <p class="concept-disclaimer">
                         ※ 実施の有無・日時・演出内容は今後の開発および会場調整により変更となる場合があります。
                     </p>
-                    <a class="concept-link" href="drone-show.html">これまでのドローンショーの開発・実機映像を見る <span aria-hidden="true">→</span></a>
+                    <a class="concept-link" href="drone-show.html">これまでのドローンショーの開発・映像を見る <span aria-hidden="true">→</span></a>
+                </div>
+            </section>
+
+            <!-- Floating Interactive Page Links ("海に浮いてる感じ" + クリックでゆーるゆーる揺れる) -->
+            <section class="floating-nav-section" aria-label="宇宙クラブをもっと知る">
+                <p class="floating-nav-label">宇宙クラブの活動を見てみる — クリックすると各ページへ移動します</p>
+                <div class="floating-nav-grid">
+                    <a class="float-nav-item" href="drone-show.html">
+                        <span class="float-nav-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="7.5" y1="7.5" x2="16.5" y2="16.5"></line>
+                                <line x1="16.5" y1="7.5" x2="7.5" y2="16.5"></line>
+                                <rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1"></rect>
+                                <circle cx="6.2" cy="6.2" r="2.4"></circle>
+                                <circle cx="17.8" cy="6.2" r="2.4"></circle>
+                                <circle cx="6.2" cy="17.8" r="2.4"></circle>
+                                <circle cx="17.8" cy="17.8" r="2.4"></circle>
+                            </svg>
+                        </span>
+                        <span class="float-nav-title">ドローンショー</span>
+                        <span class="float-nav-sub">Drone Show</span>
+                    </a>
+
+                    <a class="float-nav-item" href="teams.html">
+                        <span class="float-nav-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="8.5"></circle>
+                                <line x1="3.6" y1="12" x2="20.4" y2="12"></line>
+                                <ellipse cx="12" cy="12" rx="4.2" ry="8.5"></ellipse>
+                            </svg>
+                        </span>
+                        <span class="float-nav-title">各班の活動</span>
+                        <span class="float-nav-sub">Our Teams</span>
+                    </a>
+
+                    <a class="float-nav-item" href="contest.html">
+                        <span class="float-nav-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 4 4.5 10.5l6.2 2.8L13.5 19.5 20 4Z"></path>
+                                <line x1="10.7" y1="13.3" x2="20" y2="4"></line>
+                            </svg>
+                        </span>
+                        <span class="float-nav-title">飛行ロボコン</span>
+                        <span class="float-nav-sub">Contest</span>
+                    </a>
+
+                    <a class="float-nav-item" href="archive.html">
+                        <span class="float-nav-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H12v15.5H6.5A2.5 2.5 0 0 0 4 22V6.5Z"></path>
+                                <path d="M20 6.5A2.5 2.5 0 0 0 17.5 4H12v15.5h5.5A2.5 2.5 0 0 1 20 22V6.5Z"></path>
+                            </svg>
+                        </span>
+                        <span class="float-nav-title">開発アーカイブ</span>
+                        <span class="float-nav-sub">Archive</span>
+                    </a>
+
+                    <a class="float-nav-item" href="index.html">
+                        <span class="float-nav-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="2.2"></circle>
+                                <g transform="rotate(-24 12 12)">
+                                    <ellipse cx="12" cy="12" rx="9.2" ry="4.4"></ellipse>
+                                </g>
+                            </svg>
+                        </span>
+                        <span class="float-nav-title">トップページ</span>
+                        <span class="float-nav-sub">Home</span>
+                    </a>
                 </div>
             </section>
 
             <div class="shinkan-bottom">
                 <div class="shinkan-cta-row">
-                    <a href="https://x.com/spaceclub_tus?s=11" target="_blank" rel="noopener noreferrer" class="btn-sleek-primary">公式Xで最新情報を見る</a>
-                    <a href="https://www.instagram.com/space_club.tus?igsh=MXgxNXUwZzljNXNwdw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn-sleek-Ghost">Instagramを見る</a>
+                    <a href="https://x.com/spaceclub_tus?s=11" target="_blank" rel="noopener noreferrer" class="btn-welcome-primary">公式Xで最新情報を見る</a>
+                    <a href="https://www.instagram.com/space_club.tus?igsh=MXgxNXUwZzljNXNwdw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn-welcome-secondary">Instagramを見る</a>
                 </div>
-
-                <nav class="shinkan-nav-links" aria-label="関連ページ">
-                    <a href="teams.html">各班の活動を見る</a>
-                    <a href="contest.html">飛行ロボコンについて</a>
-                    <a href="archive.html">開発アーカイブ</a>
-                    <a href="index.html">トップページへ戻る</a>
-                </nav>
             </div>
         </div>
     </main>
@@ -570,5 +668,22 @@
 
     <script src="components.js"></script>
     <script src="script.js"></script>
+    <script>
+        // Play a gentle "ゆーるゆーる" sway motion briefly when clicking floating navigation links
+        document.querySelectorAll('.float-nav-item').forEach((link) => {
+            link.addEventListener('click', (e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                const href = link.getAttribute('href');
+                if (!href) return;
+                e.preventDefault();
+                link.classList.remove('is-swaying');
+                void link.offsetWidth;
+                link.classList.add('is-swaying');
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 420);
+            });
+        });
+    </script>
 </body>
 </html>
