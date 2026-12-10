@@ -15,48 +15,42 @@
         .shinkan-space-section {
             position: relative;
             width: 100%;
-            min-height: 70vh;
-            padding: 4.5rem 1.5rem 5rem;
-            background: radial-gradient(circle at 50% 18%, #102a49 0%, #070d19 55%, #04070e 100%);
+            min-height: 85vh;
+            padding: 3.5rem 1.5rem 5rem;
+            background: radial-gradient(circle at 50% 25%, #0c213d 0%, #050a14 60%, #020409 100%);
             color: #eef5ff;
             overflow: hidden;
             box-sizing: border-box;
         }
-        /* Subtle animated starfield */
-        .shinkan-stars {
+        #bg-starfield {
             position: absolute;
             inset: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
-            background-image:
-                radial-gradient(1.5px 1.5px at 12% 20%, rgba(255,255,255,0.65), transparent),
-                radial-gradient(1px 1px at 28% 72%, rgba(131,207,255,0.7), transparent),
-                radial-gradient(1.8px 1.8px at 46% 14%, rgba(255,255,255,0.5), transparent),
-                radial-gradient(1.2px 1.2px at 68% 35%, rgba(131,207,255,0.6), transparent),
-                radial-gradient(1.5px 1.5px at 84% 64%, rgba(255,255,255,0.55), transparent),
-                radial-gradient(1px 1px at 90% 18%, rgba(255,255,255,0.5), transparent),
-                radial-gradient(1.2px 1.2px at 18% 88%, rgba(131,207,255,0.45), transparent);
-            opacity: 0.85;
+            z-index: 0;
         }
         .shinkan-container {
             position: relative;
             z-index: 1;
-            max-width: 1080px;
+            max-width: 1180px;
             margin: 0 auto;
             text-align: center;
         }
         .shinkan-badge {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.45rem 1.1rem;
+            gap: 0.55rem;
+            padding: 0.45rem 1.15rem;
             border-radius: 999px;
             border: 1px solid rgba(131, 207, 255, 0.45);
-            background: rgba(16, 44, 73, 0.55);
+            background: rgba(16, 44, 73, 0.6);
             color: #83cfff;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 700;
-            letter-spacing: 0.12em;
-            margin-bottom: 1.4rem;
+            letter-spacing: 0.14em;
+            margin-bottom: 1.25rem;
+            backdrop-filter: blur(6px);
         }
         .shinkan-badge-dot {
             width: 8px;
@@ -68,57 +62,137 @@
         }
         @keyframes shinkanPulse {
             0%, 100% { opacity: 0.45; transform: scale(0.85); }
-            50% { opacity: 1; transform: scale(1.15); }
+            50% { opacity: 1; transform: scale(1.2); }
         }
         .shinkan-title {
-            font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+            font-size: clamp(1.9rem, 3.8vw, 2.9rem);
             font-weight: 800;
             letter-spacing: 0.02em;
             line-height: 1.35;
-            margin-bottom: 1rem;
+            margin-bottom: 0.9rem;
             color: #ffffff;
         }
         .shinkan-title span {
-            color: #83cfff;
+            background: linear-gradient(90deg, #83cfff, #ffd180);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         .shinkan-lead {
             max-width: 740px;
             margin: 0 auto;
             color: #b7c9de;
-            font-size: 1.02rem;
-            line-height: 1.85;
+            font-size: 1rem;
+            line-height: 1.8;
         }
 
-        /* Minimalist Dark Icon Animation Bar (inspired by micro-interaction icon showcase) */
+        /* Interactive 3D-Projected Solar System & Drone Formation Stage */
+        .solar-stage-wrap {
+            position: relative;
+            margin: 2.2rem auto 0;
+            width: 100%;
+            border-radius: 20px;
+            border: 1px solid rgba(131, 207, 255, 0.25);
+            background: radial-gradient(circle at 50% 50%, rgba(12, 28, 52, 0.72) 0%, rgba(4, 7, 15, 0.94) 100%);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(131, 207, 255, 0.06);
+            overflow: hidden;
+        }
+        #solar-sim-canvas {
+            display: block;
+            width: 100%;
+            height: clamp(360px, 52vw, 520px);
+            cursor: crosshair;
+        }
+        .solar-hud-top {
+            position: absolute;
+            top: 14px;
+            left: 16px;
+            right: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            pointer-events: none;
+        }
+        .solar-hud-tag {
+            font-family: 'Inter', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: rgba(131, 207, 255, 0.85);
+            background: rgba(5, 10, 20, 0.7);
+            border: 1px solid rgba(131, 207, 255, 0.25);
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            backdrop-filter: blur(6px);
+        }
+        .solar-controls {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.4rem;
+            border-radius: 999px;
+            background: rgba(7, 13, 25, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: calc(100% - 24px);
+        }
+        .solar-mode-btn {
+            border: none;
+            background: transparent;
+            color: #9cb4cf;
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            padding: 0.48rem 0.95rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+        .solar-mode-btn:hover {
+            color: #ffffff;
+            background: rgba(131, 207, 255, 0.14);
+        }
+        .solar-mode-btn.active {
+            color: #050a14;
+            background: #83cfff;
+            box-shadow: 0 0 14px rgba(131, 207, 255, 0.55);
+        }
+
+        /* Minimalist Dark Icon Animation Bar */
         .shinkan-icon-stage {
-            margin: 2.6rem auto 0;
-            max-width: 720px;
-            padding: 1.8rem 1.4rem;
-            background: rgba(10, 14, 23, 0.82);
+            margin: 2rem auto 0;
+            padding: 1.4rem 1.2rem;
+            background: rgba(10, 14, 23, 0.78);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 18px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            border-radius: 16px;
             backdrop-filter: blur(8px);
         }
         .shinkan-icon-row {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: clamp(1.2rem, 4vw, 2.8rem);
+            gap: clamp(1.2rem, 5vw, 3.5rem);
             flex-wrap: wrap;
         }
         .shinkan-anim-icon {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.6rem;
-            color: rgba(255, 255, 255, 0.32);
+            gap: 0.55rem;
+            color: rgba(255, 255, 255, 0.34);
             cursor: default;
             transition: color 0.35s ease, transform 0.35s ease;
         }
         .shinkan-anim-icon svg {
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             overflow: visible;
         }
         .shinkan-anim-icon span {
@@ -127,7 +201,6 @@
             font-weight: 600;
             text-transform: uppercase;
         }
-        /* Sequential highlight cycle across 4 icons (8s loop, 2s each) */
         .shinkan-anim-icon.icon-1 { animation: iconGlow 8s ease-in-out infinite 0s; }
         .shinkan-anim-icon.icon-2 { animation: iconGlow 8s ease-in-out infinite 2s; }
         .shinkan-anim-icon.icon-3 { animation: iconGlow 8s ease-in-out infinite 4s; }
@@ -137,131 +210,82 @@
             transform: translateY(-2px);
         }
         @keyframes iconGlow {
-            0%, 24%, 100% { color: rgba(255, 255, 255, 0.32); }
-            6%, 18% { color: #ffffff; filter: drop-shadow(0 0 8px rgba(131, 207, 255, 0.55)); }
+            0%, 24%, 100% { color: rgba(255, 255, 255, 0.34); }
+            6%, 18% { color: #ffffff; filter: drop-shadow(0 0 8px rgba(131, 207, 255, 0.6)); }
         }
-
-        /* Individual SVG micro-motions synced to the 8s cycle */
-        .orbit-planet {
-            transform-origin: 24px 24px;
-            animation: orbitSpin 8s linear infinite;
-        }
-        @keyframes orbitSpin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        .drone-body {
-            animation: droneHover 8s ease-in-out infinite 2s;
-        }
+        .orbit-planet { transform-origin: 24px 24px; animation: orbitSpin 8s linear infinite; }
+        @keyframes orbitSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .drone-body { animation: droneHover 8s ease-in-out infinite 2s; }
         @keyframes droneHover {
             0%, 24%, 100% { transform: translateY(0); }
             10% { transform: translateY(-3.5px); }
             16% { transform: translateY(-1px); }
         }
-        .rotor {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: rotorPulse 8s ease-in-out infinite 2s;
-        }
+        .rotor { transform-box: fill-box; transform-origin: center; animation: rotorPulse 8s ease-in-out infinite 2s; }
         @keyframes rotorPulse {
             0%, 24%, 100% { transform: scaleX(1); }
             8%, 16% { transform: scaleX(0.35); }
             12% { transform: scaleX(1); }
         }
-        .star-spark {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: starTwinkle 8s ease-in-out infinite 4s;
-        }
+        .star-spark { transform-box: fill-box; transform-origin: center; animation: starTwinkle 8s ease-in-out infinite 4s; }
         @keyframes starTwinkle {
             0%, 24%, 100% { transform: scale(1) rotate(0deg); }
             10% { transform: scale(1.18) rotate(18deg); }
             18% { transform: scale(0.96) rotate(0deg); }
         }
-        .rocket-ship {
-            animation: rocketFly 8s ease-in-out infinite 6s;
-        }
+        .rocket-ship { animation: rocketFly 8s ease-in-out infinite 6s; }
         @keyframes rocketFly {
             0%, 24%, 100% { transform: translate(0, 0); }
             11% { transform: translate(3px, -4px); }
             18% { transform: translate(0, 0); }
         }
-        .rocket-trail {
-            opacity: 0;
-            animation: trailShow 8s ease-in-out infinite 6s;
-        }
+        .rocket-trail { opacity: 0; animation: trailShow 8s ease-in-out infinite 6s; }
         @keyframes trailShow {
             0%, 22%, 100% { opacity: 0; }
             8%, 16% { opacity: 1; }
         }
 
-        /* Solar System Orbit Visual + Concept Grid */
-        .shinkan-concept-grid {
+        /* Info Cards */
+        .shinkan-info-grid {
             display: grid;
-            grid-template-columns: 1fr 1.25fr;
-            gap: 2.2rem;
-            align-items: center;
-            margin-top: 3rem;
-            padding: 2.2rem;
-            border-radius: 18px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(131, 207, 255, 0.18);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+            margin-top: 2rem;
             text-align: left;
         }
-        .solar-visual {
-            position: relative;
-            width: min(290px, 100%);
-            aspect-ratio: 1;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .shinkan-info-card {
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(131, 207, 255, 0.16);
+            backdrop-filter: blur(6px);
         }
-        .solar-sun {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #fff6c9, #ffb347 55%, #ff6b2b 100%);
-            box-shadow: 0 0 28px rgba(255, 165, 60, 0.75);
-            z-index: 2;
+        .shinkan-info-kicker {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #83cfff;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.45rem;
         }
-        .solar-ring {
-            position: absolute;
-            border-radius: 50%;
-            border: 1px dashed rgba(131, 207, 255, 0.28);
-            animation: orbitSpin linear infinite;
-        }
-        .solar-ring.r1 { width: 108px; height: 108px; animation-duration: 9s; }
-        .solar-ring.r2 { width: 174px; height: 174px; animation-duration: 15s; }
-        .solar-ring.r3 { width: 244px; height: 244px; animation-duration: 24s; }
-        .solar-planet {
-            position: absolute;
-            top: -5px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 50%;
-        }
-        .solar-ring.r1 .solar-planet { width: 9px; height: 9px; background: #a8d8ff; box-shadow: 0 0 8px #a8d8ff; }
-        .solar-ring.r2 .solar-planet { width: 13px; height: 13px; top: -6.5px; background: #4da6ff; box-shadow: 0 0 12px #4da6ff; }
-        .solar-ring.r3 .solar-planet { width: 11px; height: 11px; top: -5.5px; background: #ffd180; box-shadow: 0 0 10px #ffd180; }
-
-        .shinkan-concept-copy h3 {
-            font-size: 1.45rem;
+        .shinkan-info-card h3 {
+            font-size: 1.12rem;
             color: #ffffff;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.6rem;
         }
-        .shinkan-concept-copy p {
-            color: #c2d4e8;
-            font-size: 0.98rem;
-            line-height: 1.85;
-            margin-bottom: 0.9rem;
+        .shinkan-info-card p {
+            color: #b7c9de;
+            font-size: 0.92rem;
+            line-height: 1.75;
+            margin: 0;
         }
         .shinkan-note {
-            font-size: 0.86rem !important;
-            color: #8ba4c0 !important;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #849bb5;
         }
         .shinkan-actions {
-            margin-top: 2.6rem;
+            margin-top: 2.2rem;
             display: flex;
             flex-wrap: wrap;
             gap: 1rem;
@@ -285,11 +309,9 @@
         .shinkan-sublinks a:hover {
             text-decoration: underline;
         }
-        @media (max-width: 780px) {
-            .shinkan-concept-grid {
+        @media (max-width: 860px) {
+            .shinkan-info-grid {
                 grid-template-columns: 1fr;
-                padding: 1.5rem;
-                text-align: center;
             }
         }
     </style>
@@ -305,7 +327,8 @@
     </header>
 
     <main class="shinkan-space-section">
-        <div class="shinkan-stars" aria-hidden="true"></div>
+        <canvas id="bg-starfield" aria-hidden="true"></canvas>
+
         <div class="shinkan-container fade-in-up">
             <div class="shinkan-badge">
                 <span class="shinkan-badge-dot" aria-hidden="true"></span>
@@ -314,9 +337,23 @@
 
             <h2 class="shinkan-title">太陽系を描く、<span>新歓ドローンショー</span>を計画中。</h2>
             <p class="shinkan-lead">
-                2027年度の新入生歓迎イベント（サークル説明会・機体見学・操縦体験会など）の詳細は、現在準備を進めています。<br>
-                日程や開催場所が決まり次第、こちらのページおよび公式SNSにて順次お知らせいたします！
+                2027年度の新入生歓迎イベント（説明会・機体見学・操縦体験・ドローンショー）の詳細は現在準備中です。<br>
+                下のインタラクティブプレビューで、私たちが目指している「太陽系コンセプト」の世界観をぜひ触ってみてください！
             </p>
+
+            <!-- Interactive Solar System & Drone Formation Canvas -->
+            <div class="solar-stage-wrap">
+                <div class="solar-hud-top">
+                    <span class="solar-hud-tag" id="hud-mode-label">MODE: SOLAR ORBIT // 8 PLANETS + ASTEROID BELT</span>
+                    <span class="solar-hud-tag">MOUSE: TILT VIEW &nbsp;|&nbsp; CLICK: PULSE WAVE</span>
+                </div>
+                <canvas id="solar-sim-canvas" aria-label="太陽系とドローン編隊飛行のインタラクティブシミュレーション"></canvas>
+                <div class="solar-controls" role="group" aria-label="シミュレーションモード切替">
+                    <button type="button" class="solar-mode-btn active" data-mode="orbit">01. 太陽系公転 (ORBIT)</button>
+                    <button type="button" class="solar-mode-btn" data-mode="genesis">02. 太陽系の誕生 (GENESIS)</button>
+                    <button type="button" class="solar-mode-btn" data-mode="formation">03. ドローン編隊 (FORMATION)</button>
+                </div>
+            </div>
 
             <!-- Micro-interaction Minimalist Icon Bar -->
             <div class="shinkan-icon-stage" aria-label="新歓ドローンショーのイメージアイコン">
@@ -369,32 +406,33 @@
                 </div>
             </div>
 
-            <!-- Solar System Drone Show Concept -->
-            <div class="shinkan-concept-grid">
-                <div class="solar-visual" aria-hidden="true">
-                    <div class="solar-sun"></div>
-                    <div class="solar-ring r1"><div class="solar-planet"></div></div>
-                    <div class="solar-ring r2"><div class="solar-planet"></div></div>
-                    <div class="solar-ring r3"><div class="solar-planet"></div></div>
+            <!-- Concept Cards -->
+            <div class="shinkan-info-grid">
+                <div class="shinkan-info-card">
+                    <div class="shinkan-info-kicker">01 / CONCEPT</div>
+                    <h3>太陽系をモチーフに</h3>
+                    <p>太陽から惑星へと広がる光の軌道を、ドローンの編隊飛行とLED演出で表現する「太陽系ドローンショー」の実現を目指して開発を進めています。</p>
                 </div>
-                <div class="shinkan-concept-copy">
-                    <h3>企画検討中：太陽系コンセプト・ドローンショー</h3>
-                    <p>
-                        2027年度の新歓では、<strong>「太陽系」をコンセプトにした屋内ドローンショー</strong>の実施を検討・計画しています。
-                    </p>
-                    <p>
-                        機体の設計・製作から自律飛行制御、光と音の演出まで、すべて学生の手で創り上げる宇宙クラブならではのプロジェクトです。太陽と惑星が織りなす軌道を、自作ドローンの編隊飛行で表現することを目指しています。
-                    </p>
-                    <p class="shinkan-note">
-                        ※ 実施の有無・日時・演出内容は今後の開発状況により変更となる場合があります。詳細が決まり次第、本ページにて公開します。
-                    </p>
-                    <a href="drone-show.html" style="color: #83cfff; font-weight: 700; text-decoration: none; display: inline-block; margin-top: 0.4rem;">これまでのドローンショーの取り組みを見る →</a>
+                <div class="shinkan-info-card">
+                    <div class="shinkan-info-kicker">02 / ENGINEERING</div>
+                    <h3>機体も制御も学生の手で</h3>
+                    <p>ハードウェアの設計・製作から、GPSに頼らない屋内自律飛行制御、演出プログラムの構築まで、すべて学生エンジニアがゼロから創り上げます。</p>
+                </div>
+                <div class="shinkan-info-card">
+                    <div class="shinkan-info-kicker">03 / SCHEDULE</div>
+                    <h3>開催情報は近日公開</h3>
+                    <p>説明会・体験会・ドローンショーの日程や会場は決まり次第、このページと公式X・Instagramにてお知らせします。新入生の皆さんをお待ちしています！</p>
                 </div>
             </div>
+
+            <p class="shinkan-note">
+                ※ 企画内容およびドローンショーの実施有無・日時は今後の開発・調整状況により変更となる場合があります。
+            </p>
 
             <div class="shinkan-actions">
                 <a href="https://x.com/spaceclub_tus?s=11" target="_blank" rel="noopener noreferrer" class="btn-primary">公式Xで最新情報を見る</a>
                 <a href="https://www.instagram.com/space_club.tus?igsh=MXgxNXUwZzljNXNwdw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn-secondary">Instagramを見る</a>
+                <a href="drone-show.html" class="btn-secondary">これまでのドローンショーを見る</a>
             </div>
 
             <div class="shinkan-sublinks">
@@ -410,5 +448,375 @@
 
     <script src="components.js"></script>
     <script src="script.js"></script>
+    <script>
+    (function () {
+        // 1. Ambient Parallax Starfield
+        const bgCanvas = document.getElementById('bg-starfield');
+        const bgCtx = bgCanvas.getContext('2d');
+        const bgStars = Array.from({ length: 110 }, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            r: Math.random() * 1.4 + 0.3,
+            a: Math.random() * 0.65 + 0.2,
+            sp: Math.random() * 0.015 + 0.005,
+            ph: Math.random() * Math.PI * 2
+        }));
+
+        function resizeBg() {
+            const rect = bgCanvas.parentElement.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            bgCanvas.width = rect.width * dpr;
+            bgCanvas.height = rect.height * dpr;
+            bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        // 2. Interactive Solar System & Drone Formation Canvas
+        const simCanvas = document.getElementById('solar-sim-canvas');
+        const ctx = simCanvas.getContext('2d');
+        const modeLabel = document.getElementById('hud-mode-label');
+        const modeButtons = document.querySelectorAll('.solar-mode-btn');
+
+        let width = 800, height = 460;
+        let currentMode = 'orbit';
+        let tiltTarget = 0.42;
+        let tiltCurrent = 0.42;
+        let rotOffsetTarget = 0;
+        let rotOffsetCurrent = 0;
+        let pulseWaves = [];
+        let time = 0;
+
+        function resizeSim() {
+            const rect = simCanvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = rect.width || 800;
+            height = rect.height || 460;
+            simCanvas.width = width * dpr;
+            simCanvas.height = height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        const planets = [
+            { name: 'Mercury', rNorm: 0.14, size: 3.5, speed: 1.9, angle: 0.4, color: '#cbd5e1', trail: [] },
+            { name: 'Venus',   rNorm: 0.21, size: 5.2, speed: 1.35, angle: 2.1, color: '#fcd34d', trail: [] },
+            { name: 'Earth',   rNorm: 0.29, size: 6.0, speed: 1.0, angle: 4.2, color: '#38bdf8', hasMoon: true, trail: [] },
+            { name: 'Mars',    rNorm: 0.37, size: 4.6, speed: 0.78, angle: 1.1, color: '#fb7185', trail: [] },
+            { name: 'Jupiter', rNorm: 0.54, size: 11.5, speed: 0.46, angle: 3.3, color: '#fdba74', trail: [] },
+            { name: 'Saturn',  rNorm: 0.69, size: 9.5, speed: 0.34, angle: 5.4, color: '#fde68a', hasRing: true, trail: [] },
+            { name: 'Uranus',  rNorm: 0.82, size: 6.5, speed: 0.24, angle: 0.9, color: '#67e8f9', trail: [] },
+            { name: 'Neptune', rNorm: 0.93, size: 6.2, speed: 0.18, angle: 2.8, color: '#60a5fa', trail: [] }
+        ];
+
+        // Asteroid belt & drone swarm particles (96 units)
+        const swarmCount = 96;
+        const swarm = Array.from({ length: swarmCount }, (_, i) => {
+            const angle = (i / swarmCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.12;
+            const rNorm = 0.435 + (Math.random() - 0.5) * 0.055;
+            return {
+                x: 0, y: 0, z: 0,
+                orbitAngle: angle,
+                orbitR: rNorm,
+                orbitSpeed: 0.55 + Math.random() * 0.15,
+                genesisAngle: Math.random() * Math.PI * 2,
+                genesisR: 0.1 + Math.random() * 0.95,
+                size: Math.random() * 1.6 + 1.2,
+                phase: Math.random() * Math.PI * 2
+            };
+        });
+
+        // Current interpolated positions for smooth transitions
+        planets.forEach(p => { p.x = 0; p.y = 0; p.z = 0; });
+
+        function project(x, y, z, cx, cy) {
+            const cosR = Math.cos(rotOffsetCurrent);
+            const sinR = Math.sin(rotOffsetCurrent);
+            const rx = x * cosR - z * sinR;
+            const rz = x * sinR + z * cosR;
+            const perspective = 900 / (900 + rz);
+            return {
+                sx: cx + rx * perspective,
+                sy: cy + (y + rz * tiltCurrent) * perspective,
+                scale: perspective,
+                depth: rz
+            };
+        }
+
+        simCanvas.addEventListener('mousemove', (e) => {
+            const rect = simCanvas.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            tiltTarget = 0.42 + ny * 0.35;
+            rotOffsetTarget = nx * 0.45;
+        });
+
+        simCanvas.addEventListener('mouseleave', () => {
+            tiltTarget = 0.42;
+            rotOffsetTarget = 0;
+        });
+
+        simCanvas.addEventListener('click', (e) => {
+            const rect = simCanvas.getBoundingClientRect();
+            pulseWaves.push({
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top,
+                r: 4,
+                alpha: 0.9
+            });
+        });
+
+        modeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                modeButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentMode = btn.dataset.mode;
+                if (currentMode === 'orbit') {
+                    modeLabel.textContent = 'MODE: SOLAR ORBIT // 8 PLANETS + ASTEROID BELT';
+                } else if (currentMode === 'genesis') {
+                    modeLabel.textContent = 'MODE: GENESIS // PROTOPLANETARY DISK ACCRETION';
+                } else {
+                    modeLabel.textContent = 'MODE: DRONE FORMATION // SYNCHRONIZED LED SWARM';
+                }
+            });
+        });
+
+        function render(now) {
+            const dt = 0.016;
+            time += dt;
+
+            // Background starfield
+            const bgW = bgCanvas.width / Math.min(window.devicePixelRatio || 1, 2);
+            const bgH = bgCanvas.height / Math.min(window.devicePixelRatio || 1, 2);
+            bgCtx.clearRect(0, 0, bgW, bgH);
+            for (const s of bgStars) {
+                const twinkle = 0.55 + 0.45 * Math.sin(time * s.sp * 60 + s.ph);
+                bgCtx.fillStyle = `rgba(210, 232, 255, ${s.a * twinkle})`;
+                bgCtx.beginPath();
+                bgCtx.arc(s.x * bgW, s.y * bgH, s.r, 0, Math.PI * 2);
+                bgCtx.fill();
+            }
+
+            // Smooth camera tilt
+            tiltCurrent += (tiltTarget - tiltCurrent) * 0.08;
+            rotOffsetCurrent += (rotOffsetTarget - rotOffsetCurrent) * 0.08;
+
+            ctx.clearRect(0, 0, width, height);
+            const cx = width / 2;
+            const cy = height / 2;
+            const maxRadius = Math.min(width * 0.44, height * 0.72);
+
+            // Draw faint orbit ellipses in orbit/genesis modes
+            if (currentMode !== 'formation') {
+                ctx.lineWidth = 1;
+                for (const p of planets) {
+                    const rad = p.rNorm * maxRadius;
+                    ctx.strokeStyle = currentMode === 'genesis'
+                        ? 'rgba(255, 190, 110, 0.14)'
+                        : 'rgba(131, 207, 255, 0.15)';
+                    ctx.beginPath();
+                    for (let a = 0; a <= Math.PI * 2 + 0.1; a += 0.12) {
+                        const pt = project(Math.cos(a) * rad, 0, Math.sin(a) * rad, cx, cy);
+                        if (a === 0) ctx.moveTo(pt.sx, pt.sy);
+                        else ctx.lineTo(pt.sx, pt.sy);
+                    }
+                    ctx.stroke();
+                }
+            } else {
+                // Formation guide ring
+                ctx.strokeStyle = 'rgba(131, 207, 255, 0.12)';
+                ctx.setLineDash([4, 6]);
+                ctx.beginPath();
+                const guideR = maxRadius * 0.72;
+                for (let a = 0; a <= Math.PI * 2 + 0.1; a += 0.1) {
+                    const pt = project(Math.cos(a) * guideR, 0, Math.sin(a) * guideR, cx, cy);
+                    if (a === 0) ctx.moveTo(pt.sx, pt.sy);
+                    else ctx.lineTo(pt.sx, pt.sy);
+                }
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            // Collect drawable 3D entities for Z-sorting
+            const drawList = [];
+
+            // Sun entity
+            const sunGlowScale = 1 + 0.06 * Math.sin(time * 2.5);
+            drawList.push({
+                depth: 0,
+                draw: () => {
+                    const p = project(0, 0, 0, cx, cy);
+                    const sunR = (currentMode === 'genesis' ? 20 : 24) * p.scale * sunGlowScale;
+                    const grad = ctx.createRadialGradient(p.sx, p.sy, sunR * 0.2, p.sx, p.sy, sunR * 2.8);
+                    grad.addColorStop(0, '#fffbe6');
+                    grad.addColorStop(0.3, '#ffb347');
+                    grad.addColorStop(0.65, 'rgba(255, 107, 43, 0.28)');
+                    grad.addColorStop(1, 'rgba(255, 107, 43, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(p.sx, p.sy, sunR * 2.8, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#fff5cc';
+                    ctx.beginPath();
+                    ctx.arc(p.sx, p.sy, sunR * 0.75, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+
+            // Update & queue Planets
+            planets.forEach((p, idx) => {
+                p.angle += p.speed * dt * (currentMode === 'genesis' ? 1.5 : 0.75);
+                let tx, ty, tz;
+                if (currentMode === 'orbit') {
+                    const rad = p.rNorm * maxRadius;
+                    tx = Math.cos(p.angle) * rad;
+                    ty = 0;
+                    tz = Math.sin(p.angle) * rad;
+                } else if (currentMode === 'genesis') {
+                    const spiral = p.angle + Math.sin(time * 0.8 + idx) * 0.35;
+                    const rad = p.rNorm * maxRadius * (0.78 + 0.14 * Math.sin(time * 1.4 + idx));
+                    tx = Math.cos(spiral) * rad;
+                    ty = Math.sin(time * 2 + idx) * 10;
+                    tz = Math.sin(spiral) * rad;
+                } else {
+                    // Drone Formation: vertical 3D ring + central diamond choreography
+                    const formAngle = (idx / planets.length) * Math.PI * 2 + time * 0.6;
+                    const rad = maxRadius * 0.45;
+                    tx = Math.cos(formAngle) * rad;
+                    ty = Math.sin(formAngle) * rad * 0.55;
+                    tz = Math.sin(formAngle * 2) * 35;
+                }
+
+                p.x += (tx - p.x) * 0.08;
+                p.y += (ty - p.y) * 0.08;
+                p.z += (tz - p.z) * 0.08;
+
+                p.trail.push({ x: p.x, y: p.y, z: p.z });
+                if (p.trail.length > 18) p.trail.shift();
+
+                const proj = project(p.x, p.y, p.z, cx, cy);
+                drawList.push({
+                    depth: proj.depth,
+                    draw: () => {
+                        // LED Trail
+                        if (p.trail.length > 2) {
+                            ctx.beginPath();
+                            for (let i = 0; i < p.trail.length; i++) {
+                                const tp = project(p.trail[i].x, p.trail[i].y, p.trail[i].z, cx, cy);
+                                if (i === 0) ctx.moveTo(tp.sx, tp.sy);
+                                else ctx.lineTo(tp.sx, tp.sy);
+                            }
+                            ctx.strokeStyle = p.color + '55';
+                            ctx.lineWidth = Math.max(1, p.size * 0.32 * proj.scale);
+                            ctx.stroke();
+                        }
+
+                        const r = p.size * proj.scale;
+                        // Outer glow
+                        ctx.fillStyle = p.color + '44';
+                        ctx.beginPath();
+                        ctx.arc(proj.sx, proj.sy, r * 2.1, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Saturn Ring
+                        if (p.hasRing) {
+                            ctx.strokeStyle = 'rgba(253, 230, 138, 0.75)';
+                            ctx.lineWidth = 2 * proj.scale;
+                            ctx.beginPath();
+                            ctx.ellipse(proj.sx, proj.sy, r * 2.1, r * 0.65, -0.25, 0, Math.PI * 2);
+                            ctx.stroke();
+                        }
+
+                        // Core
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath();
+                        ctx.arc(proj.sx, proj.sy, r, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Earth Moon
+                        if (p.hasMoon && currentMode === 'orbit') {
+                            const ma = time * 4.2;
+                            const mx = proj.sx + Math.cos(ma) * r * 2.3;
+                            const my = proj.sy + Math.sin(ma) * r * 1.1;
+                            ctx.fillStyle = '#e2e8f0';
+                            ctx.beginPath();
+                            ctx.arc(mx, my, Math.max(1.5, r * 0.32), 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                });
+            });
+
+            // Update & queue Swarm (Asteroids / Accretion Disk / LED Drone Swarm)
+            swarm.forEach((d, i) => {
+                let tx, ty, tz, color;
+                if (currentMode === 'orbit') {
+                    d.orbitAngle += d.orbitSpeed * dt * 0.45;
+                    const rad = d.orbitR * maxRadius;
+                    tx = Math.cos(d.orbitAngle) * rad;
+                    ty = Math.sin(d.phase + time) * 3;
+                    tz = Math.sin(d.orbitAngle) * rad;
+                    color = 'rgba(180, 210, 245, 0.55)';
+                } else if (currentMode === 'genesis') {
+                    d.genesisAngle += (1.3 / Math.max(0.2, d.genesisR)) * dt * 0.35;
+                    const rad = d.genesisR * maxRadius;
+                    tx = Math.cos(d.genesisAngle) * rad;
+                    ty = Math.sin(d.genesisAngle * 3 + time * 2) * (12 * d.genesisR);
+                    tz = Math.sin(d.genesisAngle) * rad;
+                    color = d.genesisR < 0.35 ? 'rgba(255, 190, 100, 0.78)' : 'rgba(131, 207, 255, 0.65)';
+                } else {
+                    // Drone formation: outer helix wave
+                    const a = (i / swarmCount) * Math.PI * 2 + time * 0.35;
+                    const rad = maxRadius * 0.72;
+                    tx = Math.cos(a) * rad;
+                    ty = Math.sin(a * 4 + time * 2.5) * 36;
+                    tz = Math.sin(a) * rad;
+                    const blink = 0.55 + 0.45 * Math.sin(time * 4 + i * 0.3);
+                    color = i % 2 === 0 ? `rgba(131, 207, 255, ${blink})` : `rgba(255, 209, 128, ${blink})`;
+                }
+
+                d.x += (tx - d.x) * 0.08;
+                d.y += (ty - d.y) * 0.08;
+                d.z += (tz - d.z) * 0.08;
+
+                const proj = project(d.x, d.y, d.z, cx, cy);
+                drawList.push({
+                    depth: proj.depth,
+                    draw: () => {
+                        ctx.fillStyle = color;
+                        ctx.beginPath();
+                        ctx.arc(proj.sx, proj.sy, d.size * proj.scale, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+            });
+
+            // Painter's algorithm (back to front)
+            drawList.sort((a, b) => b.depth - a.depth);
+            for (const item of drawList) item.draw();
+
+            // Click pulse waves
+            for (let i = pulseWaves.length - 1; i >= 0; i--) {
+                const w = pulseWaves[i];
+                w.r += 4.5;
+                w.alpha *= 0.94;
+                ctx.strokeStyle = `rgba(131, 207, 255, ${w.alpha})`;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+                ctx.stroke();
+                if (w.alpha < 0.03) pulseWaves.splice(i, 1);
+            }
+
+            requestAnimationFrame(render);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeBg();
+            resizeSim();
+        });
+        resizeBg();
+        resizeSim();
+        requestAnimationFrame(render);
+    })();
+    </script>
 </body>
 </html>
