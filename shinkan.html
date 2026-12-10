@@ -151,11 +151,18 @@
             font-size: clamp(1.45rem, 2.5vw, 1.9rem);
             font-weight: 800;
             color: #ffffff;
-            line-height: 1.4;
-            margin-bottom: 1rem;
+            line-height: 1.35;
+            margin-bottom: 0.4rem;
         }
         .concept-copy h2 span {
             color: #88d2ff;
+        }
+        .concept-subtitle {
+            color: #9ed4ff !important;
+            font-size: 1rem !important;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            margin-bottom: 1.1rem !important;
         }
         .concept-copy p {
             color: #cde0f5;
@@ -274,6 +281,16 @@
         .float-nav-item:hover .float-nav-icon {
             background: rgba(116, 198, 255, 0.28);
             color: #ffffff;
+        }
+        .float-nav-item:hover .float-nav-icon svg {
+            animation: iconWiggle 0.55s ease-in-out;
+        }
+        @keyframes iconWiggle {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(-10deg); }
+            45% { transform: rotate(10deg); }
+            70% { transform: rotate(-6deg); }
+            85% { transform: rotate(5deg); }
         }
         .float-nav-title {
             font-size: 0.9rem;
@@ -509,6 +526,7 @@
                 <div class="concept-copy">
                     <p class="concept-copy-kicker">Special Project // Indoor Drone Show</p>
                     <h2 id="concept-heading">新歓 <span>屋内ドローンショー</span></h2>
+                    <p class="concept-subtitle">教室が、小さな宇宙に変わる。</p>
                     <p>
                         2027年度の新歓では、<strong>太陽系をテーマにした屋内ドローンショー</strong>の実施を計画しています。
                     </p>
